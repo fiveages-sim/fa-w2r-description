@@ -1,0 +1,38 @@
+<?xml version="1.0" ?>
+<!--
+  Component-wise description for FiveAges W2R, used by
+  robot_common_launch/launch/visualize/component.launch.py
+
+  Supported types (arg "type"):
+    - arms (default): dual AR5 arms on arm_base
+
+  Chassis, body, and head use fiveages_w2_common_description — see
+  fiveages_w2_common_description/xacro/component.xacro (robot:=fiveages_w2_common).
+-->
+<robot name="FiveAges W2r" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+	<xacro:property name="PI" value="3.1415926535897931"/>
+	<xacro:arg name="type" default="arms"/>
+	<xacro:arg name="collider" default="convex"/>
+
+	<xacro:if value="${'$(arg type)' == 'arms'}">
+		<link name="arm_base"/>
+
+		<joint name="left_arm_base_joint" type="fixed">
+			<parent link="arm_base"/>
+			<child link="left_base_link"/>
+			<origin rpy="-${PI/2} ${PI/2} 0" xyz="0.0 0.062 0"/>
+		</joint>
+
+		<joint name="right_arm_base_joint" type="fixed">
+			<parent link="arm_base"/>
+			<child link="right_base_link"/>
+			<origin rpy="${PI/2} ${PI/2} 0" xyz="0 -0.062 0"/>
+		</joint>
+
+		<xacro:include filename="$(find ar5_ccs_description)/xacro/arm_ccs.xacro"/>
+		<xacro:Arm name="left" direction="1" collider="$(arg collider)"/>
+		<xacro:Arm name="right" direction="-1" collider="$(arg collider)"/>
+	</xacro:if>
+
+</robot>

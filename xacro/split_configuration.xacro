@@ -1,0 +1,76 @@
+<?xml version="1.0"?>
+<!-- =================================================================================== -->
+<!-- |    Arms + end effectors only for FiveAges W2R (split-body control)              | -->
+<!-- |    base_link and arm_base are coincident at the origin                          | -->
+<!-- |    Usage: xacro split_configuration.xacro [type:=...] collider:=simple          | -->
+<!-- =================================================================================== -->
+<robot name="fiveages_w2r_arms" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <xacro:property name="PI" value="3.1415926535897931"/>
+
+    <xacro:arg name="collider" default="convex"/>
+
+    <!-- End-effector type (same branches as xacro/robot.xacro) -->
+    <xacro:arg name="type" default=""/>
+    <xacro:property name="type_arg" value="$(arg type)"/>
+
+    <xacro:property name="selected_hand_type" value=""/>
+    <xacro:property name="selected_gripper_type" value=""/>
+    <xacro:property name="selected_gripper_pad" value="default"/>
+
+    <xacro:if value="${type_arg == 'rg75'}">
+        <xacro:property name="selected_gripper_type" value="rg75"/>
+    </xacro:if>
+    <xacro:if value="${type_arg == 'rg75_heavy'}">
+        <xacro:property name="selected_gripper_type" value="rg75"/>
+        <xacro:property name="selected_gripper_pad" value="heavy_carry"/>
+    </xacro:if>
+    <xacro:if value="${type_arg == 'ag2f90'}">
+        <xacro:property name="selected_gripper_type" value="ag2f90_d"/>
+    </xacro:if>
+    <xacro:if value="${type_arg == 'ag2f90_c'}">
+        <xacro:property name="selected_gripper_type" value="ag2f90_c"/>
+    </xacro:if>
+    <xacro:if value="${type_arg == 'ag2f90_d'}">
+        <xacro:property name="selected_gripper_type" value="ag2f90_d"/>
+    </xacro:if>
+    <xacro:if value="${type_arg == 'linkerhand_o6'}">
+        <xacro:property name="selected_hand_type" value="linkerhand_o6"/>
+    </xacro:if>
+    <xacro:if value="${type_arg == 'linkerhand_l6'}">
+        <xacro:property name="selected_hand_type" value="linkerhand_l6"/>
+    </xacro:if>
+    <xacro:if value="${type_arg == 'linkerhand_o7'}">
+        <xacro:property name="selected_hand_type" value="linkerhand_o7"/>
+    </xacro:if>
+
+    <link name="arm_base">
+        <collision>
+            <origin xyz="0.0091 0 -0.25"/>
+            <geometry>
+                <box size="0.2000 0.3 0.4029"/>
+            </geometry>
+        </collision>
+    </link>
+
+    <!-- Arm mounting matches xacro/robot.xacro -->
+    <joint name="left_arm_base_joint" type="fixed">
+        <parent link="arm_base"/>
+        <child link="left_base_link"/>
+        <origin rpy="-${PI/2} ${PI/2} 0" xyz="0.0 0.062 0"/>
+    </joint>
+
+    <joint name="right_arm_base_joint" type="fixed">
+        <parent link="arm_base"/>
+        <child link="right_base_link"/>
+        <origin rpy="${PI/2} ${PI/2} 0" xyz="0 -0.062 0"/>
+    </joint>
+
+    <xacro:include filename="$(find ar5_ccs_description)/xacro/arm_ccs.xacro"/>
+    <xacro:Arm name="left" direction="1" collider="$(arg collider)"/>
+    <xacro:Arm name="right" direction="-1" collider="$(arg collider)"/>
+
+    <xacro:include filename="$(find fiveages_w2r_description)/xacro/eefs.xacro"/>
+    <xacro:EndEffectors hand_type="${selected_hand_type}" gripper_type="${selected_gripper_type}"/>
+
+</robot>
