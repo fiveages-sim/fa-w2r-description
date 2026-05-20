@@ -1,0 +1,243 @@
+# FiveAges W2R Description
+
+This package contains the description files for FiveAges W2R humanoid.
+
+FiveAges W2R uses the W2R body and chassis description together with dual AR5_CCS arms.
+
+## 1. Build
+
+```bash
+cd ~/ros2_ws
+colcon build --packages-up-to fiveages_w2r_description --symlink-install
+```
+
+## 2. Visualize the robot
+
+### 2.1 Full Robot
+
+* FiveAges W2R (Basic visualization)
+  ```bash
+  source ~/ros2_ws/install/setup.bash
+  ros2 launch robot_common_launch humanoid.launch.py robot:=fiveages_w2r collider:=simple
+  ```
+
+<details>
+<summary><strong>More Configs with End Effector</strong></summary>
+
+* With ChangingTek AG2F90 Gripper
+  ```bash
+  source ~/ros2_ws/install/setup.bash
+  ros2 launch robot_common_launch humanoid.launch.py robot:=fiveages_w2r collider:=simple type:=ag2f90
+  ```
+* With Jodell RG75 Gripper
+  ```bash
+  source ~/ros2_ws/install/setup.bash
+  ros2 launch robot_common_launch humanoid.launch.py robot:=fiveages_w2r collider:=simple type:=rg75
+  ```
+* With LinkerHand O6
+  ```bash
+  source ~/ros2_ws/install/setup.bash
+  ros2 launch robot_common_launch humanoid.launch.py robot:=fiveages_w2r collider:=simple type:=linkerhand_o6
+  ```
+* With LinkerHand O7
+  ```bash
+  source ~/ros2_ws/install/setup.bash
+  ros2 launch robot_common_launch humanoid.launch.py robot:=fiveages_w2r collider:=simple type:=linkerhand_o7
+  ```
+
+</details>
+
+### 2.2 Component
+
+* Linkhou S2 Base
+  ```bash
+  source ~/ros2_ws/install/setup.bash
+  ros2 launch robot_common_launch component.launch.py robot:=fiveages_w2r
+  ```
+* Body
+  ```bash
+  source ~/ros2_ws/install/setup.bash
+  ros2 launch robot_common_launch component.launch.py robot:=fiveages_w2r type:=body
+  ```
+* Arms
+  ```bash
+  source ~/ros2_ws/install/setup.bash
+  ros2 launch robot_common_launch component.launch.py robot:=fiveages_w2r type:=arms
+  ```
+
+## 3. ROS2 Control Demos
+
+### 3.1 Mock Component
+
+* Full Body Control
+  ```bash
+  source ~/ros2_ws/install/setup.bash
+  ros2 launch ocs2_arm_controller full_body.launch.py robot:=fiveages_w2r
+  ```
+* Split Body Control
+  ```bash
+  source ~/ros2_ws/install/setup.bash
+  ros2 launch ocs2_arm_controller split_body.launch.py robot:=fiveages_w2r
+  ```
+* Only Body
+  ```bash
+  source ~/ros2_ws/install/setup.bash
+  ros2 launch basic_joint_controller demo.launch.py robot:=fiveages_w2r
+  ```
+
+<details>
+<summary><strong>More Full Body Configs</strong></summary>
+
+* With ChangingTek AG2F90 Gripper
+  ```bash
+  source ~/ros2_ws/install/setup.bash
+  ros2 launch ocs2_arm_controller full_body.launch.py type:=ag2f90 robot:=fiveages_w2r
+  ```
+* With Jodell RG75 Gripper
+  ```bash
+  source ~/ros2_ws/install/setup.bash
+  ros2 launch ocs2_arm_controller full_body.launch.py type:=rg75 robot:=fiveages_w2r
+  ```
+* With Jodell RG75 Gripper and Heavy Pad
+  ```bash
+  source ~/ros2_ws/install/setup.bash
+  ros2 launch ocs2_arm_controller full_body.launch.py type:=rg75_heavy robot:=fiveages_w2r
+  ```
+* With LinkerHand O6
+  ```bash
+  source ~/ros2_ws/install/setup.bash
+  ros2 launch ocs2_arm_controller full_body.launch.py type:=linkerhand_o6 robot:=fiveages_w2r
+  ```
+* With LinkerHand L6
+  ```bash
+  source ~/ros2_ws/install/setup.bash
+  ros2 launch ocs2_arm_controller full_body.launch.py type:=linkerhand_l6 robot:=fiveages_w2r
+  ```
+* With LinkerHand O7
+  ```bash
+  source ~/ros2_ws/install/setup.bash
+  ros2 launch ocs2_arm_controller full_body.launch.py type:=linkerhand_o7 robot:=fiveages_w2r
+  ```
+
+</details>
+
+<details>
+<summary><strong>More Split Body Configs</strong></summary>
+
+* With ChangingTek AG2F90 Gripper
+  ```bash
+  source ~/ros2_ws/install/setup.bash
+  ros2 launch ocs2_arm_controller split_body.launch.py type:=ag2f90 robot:=fiveages_w2r
+  ```
+  ```bash
+  source ~/ros2_ws/install/setup.bash
+  ros2 launch ocs2_arm_controller split_body.launch.py type:=ag2f90_d robot:=fiveages_w2r
+  ```
+* With Jodell RG75 Gripper
+  ```bash
+  source ~/ros2_ws/install/setup.bash
+  ros2 launch ocs2_arm_controller split_body.launch.py type:=rg75 robot:=fiveages_w2r
+  ```
+* With Jodell RG75 Gripper and Heavy Pad
+  ```bash
+  source ~/ros2_ws/install/setup.bash
+  ros2 launch ocs2_arm_controller split_body.launch.py type:=rg75_heavy robot:=fiveages_w2r
+  ```
+* With LinkerHand O6
+  ```bash
+  source ~/ros2_ws/install/setup.bash
+  ros2 launch ocs2_arm_controller split_body.launch.py type:=linkerhand_o6 robot:=fiveages_w2r
+  ```
+* With LinkerHand L6
+  ```bash
+  source ~/ros2_ws/install/setup.bash
+  ros2 launch ocs2_arm_controller split_body.launch.py type:=linkerhand_l6 robot:=fiveages_w2r
+  ```
+* With LinkerHand O7
+  ```bash
+  source ~/ros2_ws/install/setup.bash
+  ros2 launch ocs2_arm_controller split_body.launch.py type:=linkerhand_o7 robot:=fiveages_w2r
+  ```
+
+</details>
+
+### 3.2 Isaac Sim
+
+* Empty Hand (Full Body Control)
+  ```bash
+  source ~/ros2_ws/install/setup.bash
+  ros2 launch ocs2_arm_controller full_body.launch.py robot:=fiveages_w2r hardware:=isaac
+  ```
+* With Jodell RG75 Gripper
+  ```bash
+  source ~/ros2_ws/install/setup.bash
+  ros2 launch ocs2_arm_controller split_body.launch.py type:=rg75 robot:=fiveages_w2r hardware:=isaac
+  ```
+* With ChangingTek AG2F90 Gripper
+  ```bash
+  source ~/ros2_ws/install/setup.bash
+  ros2 launch ocs2_arm_controller split_body.launch.py type:=ag2f90 robot:=fiveages_w2r hardware:=isaac
+  ```
+
+### 3.3 Joint Control Commands
+
+* Set Head Angles
+  ```bash
+  ros2 topic pub /head_joint_controller/target_joint_position std_msgs/msg/Float64MultiArray "{data: [0.0, 0.5]}"
+  ```
+  ```bash
+  ros2 topic pub /head_joint_controller/target_joint_position std_msgs/msg/Float64MultiArray "{data: [0.0, 0.0]}"
+  ```
+* Set Body Angles (Only available on split control)
+  ```bash
+  ros2 topic pub /body_joint_controller/target_joint_position std_msgs/msg/Float64MultiArray "{data: [1.0145214890243484, -2.248923594021317, -1.2333776023323322, 0.0]}"
+  ```
+  ```bash
+  ros2 topic pub /body_joint_controller/target_joint_position std_msgs/msg/Float64MultiArray "{data: [0.6810335903307411, -1.5096724218776123, -0.8279494910068607, 0.0]}"
+  ```
+* Set Arm Angles
+  ```bash
+  ros2 topic pub /ocs2_arm_controller/target_joint_position std_msgs/msg/Float64MultiArray "{data: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]}"
+  ```
+
+## 4. Real Robot Deploy
+
+* Only Body
+  ```bash
+  source ~/ros2_ws/install/setup.bash
+  ros2 launch basic_joint_controller demo.launch.py robot:=fiveages_w2r hardware:=real enable_head:=false
+  ```
+
+* Dual AR5 Arms With W2R Body
+  ```bash
+  source ~/ros2_ws/install/setup.bash
+  ros2 launch ocs2_arm_controller split_body.launch.py robot:=fiveages_w2r hardware:=real
+  ```
+
+## 5. Navigation (Isaac Sim / Point-Cloud Lidar)
+
+The base obstacle perception uses front and rear lidar point clouds: `/fl_lidar/point_cloud` and `/rr_lidar/point_cloud`. See `config/nav2/nav2_params_isaac_gt.yaml` for the active configuration.
+
+```bash
+source ~/ros2_ws/install/setup.bash
+ros2 launch robot_common_launch navigation_isaac_gt.launch.py robot:=fiveages_w2r
+```
+
+```bash
+source ~/ros2_ws/install/setup.bash
+ros2 launch robot_common_launch navigation_isaac_gt.launch.py robot:=fiveages_w2r map:=warehouse_multiple_shelfs nav2_profile:=map_only
+```
+
+### 5.1 German POC Map
+
+This package ships with a local map directory: `config/maps/german_poc/` containing `map.yaml` and the raster image.
+
+When `robot:=fiveages_w2r` is provided, the launch flow first resolves maps under `fiveages_w2r_description/config/maps/`, then falls back to `robot_common_launch/config/maps/` if not found.
+
+```bash
+source ~/ros2_ws/install/setup.bash
+ros2 launch robot_common_launch navigation_isaac_gt.launch.py robot:=fiveages_w2r map:=german_poc nav2_profile:=map_only
+```
+
+You can also pass `map.yaml` explicitly or use an absolute path. Sub-paths may omit the suffix, for example `map:=german_poc/map` is equivalent to `german_poc/map.yaml`.
+# fa-w2r-description
