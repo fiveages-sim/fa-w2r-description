@@ -1,0 +1,54 @@
+<?xml version="1.0" ?>
+<!--
+  Component-wise description for FiveAges W2R, used by
+  robot_common_launch/launch/visualize/component.launch.py
+
+  Supported types (arg "type"):
+    - linkhou_s2 (default): chassis only
+    - body: torso/head without chassis or arms
+    - arms: dual AR5 arms on arm_base (no chassis/body/eef)
+-->
+<robot name="FiveAges W2r" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <xacro:property name="PI" value="3.1415926535897931"/>
+    <xacro:arg name="type" default="linkhou_s2"/>
+    <xacro:arg name="collider" default="convex"/>
+    <xacro:arg name="chassis_joints_movable" default="false"/>
+
+    <xacro:if value="${'$(arg type)' == 'linkhou_s2'}">
+        <xacro:include filename="$(find fiveages_w2r_description)/xacro/components/linkhou_s2.xacro"/>
+        <xacro:linkhou_s2 joints_movable="$(arg chassis_joints_movable)"/>
+    </xacro:if>
+
+    <xacro:if value="${'$(arg type)' == 'body'}">
+        <link name="base_link"/>
+        <xacro:include filename="$(find fiveages_body_description)/xacro/body.xacro"/>
+    </xacro:if>
+
+    <xacro:if value="${'$(arg type)' == 'arms'}">
+        <link name="base_link"/>
+        <link name="arm_base"/>
+        <joint name="base_to_arm_base_joint" type="fixed">
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <parent link="base_link"/>
+            <child link="arm_base"/>
+        </joint>
+
+        <joint name="left_arm_base_joint" type="fixed">
+            <parent link="arm_base"/>
+            <child link="left_base_link"/>
+            <origin rpy="-${PI/2} ${PI/2} 0" xyz="0.0 0.062 0"/>
+        </joint>
+
+        <joint name="right_arm_base_joint" type="fixed">
+            <parent link="arm_base"/>
+            <child link="right_base_link"/>
+            <origin rpy="${PI/2} ${PI/2} 0" xyz="0 -0.062 0"/>
+        </joint>
+
+        <xacro:include filename="$(find ar5_ccs_description)/xacro/arm_ccs.xacro"/>
+        <xacro:Arm name="left" direction="1" collider="$(arg collider)"/>
+        <xacro:Arm name="right" direction="-1" collider="$(arg collider)"/>
+    </xacro:if>
+
+</robot>
