@@ -24,7 +24,12 @@
     </inertial>
     <visual>
       <geometry>
-        <mesh filename="package://fiveages_w2r_description/meshes/linkhou_s2/base_link.glb"/>
+        <mesh filename="package://fiveages_w2_common_description/meshes/linkhou_s2_v2/base_link.glb"/>
+      </geometry>
+    </visual>
+    <visual>
+      <geometry>
+        <mesh filename="package://fiveages_w2_common_description/meshes/linkhou_s2_v2/shell_default.glb"/>
       </geometry>
     </visual>
     <collision>
@@ -54,7 +59,7 @@
     </inertial>
     <visual>
       <geometry>
-        <mesh filename="package://fiveages_w2r_description/meshes/linkhou_s2/steer_link.glb" scale="1 -1 1"/>
+        <mesh filename="package://fiveages_w2_common_description/meshes/linkhou_s2/steer_link.glb" scale="1 -1 1"/>
       </geometry>
     </visual>
   </link>
@@ -71,7 +76,7 @@
     </inertial>
     <visual>
       <geometry>
-        <mesh filename="package://fiveages_w2r_description/meshes/linkhou_s2/wheel.glb" scale="1 -1 1"/>
+        <mesh filename="package://fiveages_w2_common_description/meshes/linkhou_s2/wheel.glb" scale="1 -1 1"/>
       </geometry>
     </visual>
     <collision>
@@ -94,7 +99,7 @@
     </inertial>
     <visual>
       <geometry>
-        <mesh filename="package://fiveages_w2r_description/meshes/linkhou_s2/steer_link.glb"/>
+        <mesh filename="package://fiveages_w2_common_description/meshes/linkhou_s2/steer_link.glb"/>
       </geometry>
     </visual>
   </link>
@@ -111,7 +116,7 @@
     </inertial>
     <visual>
       <geometry>
-        <mesh filename="package://fiveages_w2r_description/meshes/linkhou_s2/wheel.glb"/>
+        <mesh filename="package://fiveages_w2_common_description/meshes/linkhou_s2/wheel.glb"/>
       </geometry>
     </visual>
     <collision>
@@ -134,7 +139,7 @@
     </inertial>
     <visual>
       <geometry>
-        <mesh filename="package://fiveages_w2r_description/meshes/linkhou_s2/steer_link.glb" scale="1 -1 1"/>
+        <mesh filename="package://fiveages_w2_common_description/meshes/linkhou_s2/steer_link.glb" scale="1 -1 1"/>
       </geometry>
     </visual>
   </link>
@@ -151,7 +156,7 @@
     </inertial>
     <visual>
       <geometry>
-        <mesh filename="package://fiveages_w2r_description/meshes/linkhou_s2/wheel.glb" scale="1 -1 1"/>
+        <mesh filename="package://fiveages_w2_common_description/meshes/linkhou_s2/wheel.glb" scale="1 -1 1"/>
       </geometry>
     </visual>
     <collision>
@@ -174,7 +179,7 @@
     </inertial>
     <visual>
       <geometry>
-        <mesh filename="package://fiveages_w2r_description/meshes/linkhou_s2/steer_link.glb"/>
+        <mesh filename="package://fiveages_w2_common_description/meshes/linkhou_s2/steer_link.glb"/>
       </geometry>
     </visual>
   </link>
@@ -191,7 +196,7 @@
     </inertial>
     <visual>
       <geometry>
-        <mesh filename="package://fiveages_w2r_description/meshes/linkhou_s2/wheel.glb"/>
+        <mesh filename="package://fiveages_w2_common_description/meshes/linkhou_s2/wheel.glb"/>
       </geometry>
     </visual>
     <collision>
@@ -260,7 +265,7 @@
     </inertial>
     <visual>
       <geometry>
-        <mesh filename="package://fiveages_body_description/meshes/base.glb"/>
+        <mesh filename="package://fiveages_w2_common_description/meshes/body/base.glb"/>
       </geometry>
     </visual>
   </link>
@@ -277,7 +282,7 @@
     </inertial>
     <visual>
       <geometry>
-        <mesh filename="package://fiveages_body_description/meshes/link1.glb"/>
+        <mesh filename="package://fiveages_w2_common_description/meshes/body/link1.glb"/>
       </geometry>
     </visual>
     <collision>
@@ -301,7 +306,7 @@
     </inertial>
     <visual>
       <geometry>
-        <mesh filename="package://fiveages_body_description/meshes/link2.glb"/>
+        <mesh filename="package://fiveages_w2_common_description/meshes/body/link2.glb"/>
       </geometry>
     </visual>
     <collision>
@@ -326,7 +331,7 @@
     </inertial>
     <visual>
       <geometry>
-        <mesh filename="package://fiveages_body_description/meshes/link3.glb"/>
+        <mesh filename="package://fiveages_w2_common_description/meshes/body/link3.glb"/>
       </geometry>
     </visual>
     <collision>
@@ -351,7 +356,7 @@
     </inertial>
     <visual>
       <geometry>
-        <mesh filename="package://fiveages_body_description/meshes/link4.glb"/>
+        <mesh filename="package://fiveages_w2_common_description/meshes/body/link4.glb"/>
       </geometry>
     </visual>
     <collision>
@@ -388,7 +393,7 @@
     </inertial>
     <visual>
       <geometry>
-        <mesh filename="package://fiveages_body_description/meshes/head_yaw.glb"/>
+        <mesh filename="package://fiveages_w2_common_description/meshes/head/head_yaw.glb"/>
       </geometry>
     </visual>
   </link>
@@ -407,7 +412,7 @@
     </inertial>
     <visual>
       <geometry>
-        <mesh filename="package://fiveages_body_description/meshes/head_pitch.glb"/>
+        <mesh filename="package://fiveages_w2_common_description/meshes/head/head_pitch.glb"/>
       </geometry>
     </visual>
     <collision>
@@ -441,12 +446,6 @@
     <origin xyz="7.1612E-05 0 0.45765"/>
     <parent link="body_link4"/>
     <child link="arm_base"/>
-  </joint>
-  <link name="head_top_camera"/>
-  <joint name="head_top_camera_joint" type="fixed">
-    <origin rpy="-2.100227811211368 0.0016038446958035316 -1.583610269343787" xyz="0.0877736 0.0245687 0.107989"/>
-    <parent link="head_link2"/>
-    <child link="head_top_camera"/>
   </joint>
   <!-- Left Arm -->
   <joint name="left_arm_base_joint" type="fixed">
@@ -1130,52 +1129,6 @@
     <child link="left_flange"/>
     <origin rpy="0 0 1.5707963267948966"/>
   </joint>
-  <link name="left_hand_camera_stand">
-    <visual>
-      <geometry>
-        <mesh filename="package://fiveages_w2r_description/meshes/components/lp02_camera.glb"/>
-      </geometry>
-    </visual>
-  </link>
-  <joint name="left_hand_camera_stand_joint" type="fixed">
-    <parent link="left_flange"/>
-    <child link="left_hand_camera_stand"/>
-  </joint>
-  <joint name="left_hand_camera_joint" type="fixed">
-    <origin rpy="-0.3839724354387525 0 1.5707963267948966" xyz="0.10391 -0.02493 0.029886"/>
-    <parent link="left_hand_camera_stand"/>
-    <child link="left_hand_camera"/>
-  </joint>
-  <link name="left_hand_camera">
-    <visual>
-      <geometry>
-        <mesh filename="package://sensor_models/meshes/orbbec/336.glb"/>
-      </geometry>
-    </visual>
-  </link>
-  <link name="right_hand_camera_stand">
-    <visual>
-      <geometry>
-        <mesh filename="package://fiveages_w2r_description/meshes/components/lp02_camera.glb"/>
-      </geometry>
-    </visual>
-  </link>
-  <joint name="right_hand_camera_stand_joint" type="fixed">
-    <parent link="right_flange"/>
-    <child link="right_hand_camera_stand"/>
-  </joint>
-  <joint name="right_hand_camera_joint" type="fixed">
-    <origin rpy="-0.3839724354387525 0 1.5707963267948966" xyz="0.10391 -0.02493 0.029886"/>
-    <parent link="right_hand_camera_stand"/>
-    <child link="right_hand_camera"/>
-  </joint>
-  <link name="right_hand_camera">
-    <visual>
-      <geometry>
-        <mesh filename="package://sensor_models/meshes/orbbec/336.glb"/>
-      </geometry>
-    </visual>
-  </link>
   <joint name="right_gripper_base_joint" type="fixed">
     <parent link="right_tcp"/>
     <child link="right_flange"/>

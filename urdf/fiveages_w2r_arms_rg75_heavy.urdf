@@ -698,52 +698,6 @@
     <child link="left_flange"/>
     <origin rpy="0 0 1.5707963267948966"/>
   </joint>
-  <link name="left_hand_camera_stand">
-    <visual>
-      <geometry>
-        <mesh filename="package://fiveages_w2r_description/meshes/components/lp02_camera.glb"/>
-      </geometry>
-    </visual>
-  </link>
-  <joint name="left_hand_camera_stand_joint" type="fixed">
-    <parent link="left_flange"/>
-    <child link="left_hand_camera_stand"/>
-  </joint>
-  <joint name="left_hand_camera_joint" type="fixed">
-    <origin rpy="-0.3839724354387525 0 1.5707963267948966" xyz="0.10391 -0.02493 0.029886"/>
-    <parent link="left_hand_camera_stand"/>
-    <child link="left_hand_camera"/>
-  </joint>
-  <link name="left_hand_camera">
-    <visual>
-      <geometry>
-        <mesh filename="package://sensor_models/meshes/orbbec/336.glb"/>
-      </geometry>
-    </visual>
-  </link>
-  <link name="right_hand_camera_stand">
-    <visual>
-      <geometry>
-        <mesh filename="package://fiveages_w2r_description/meshes/components/lp02_camera.glb"/>
-      </geometry>
-    </visual>
-  </link>
-  <joint name="right_hand_camera_stand_joint" type="fixed">
-    <parent link="right_flange"/>
-    <child link="right_hand_camera_stand"/>
-  </joint>
-  <joint name="right_hand_camera_joint" type="fixed">
-    <origin rpy="-0.3839724354387525 0 1.5707963267948966" xyz="0.10391 -0.02493 0.029886"/>
-    <parent link="right_hand_camera_stand"/>
-    <child link="right_hand_camera"/>
-  </joint>
-  <link name="right_hand_camera">
-    <visual>
-      <geometry>
-        <mesh filename="package://sensor_models/meshes/orbbec/336.glb"/>
-      </geometry>
-    </visual>
-  </link>
   <joint name="right_gripper_base_joint" type="fixed">
     <parent link="right_tcp"/>
     <child link="right_flange"/>

@@ -2,7 +2,7 @@
 
 This package contains the description files for FiveAges W2R humanoid.
 
-FiveAges W2R uses the W2R body and chassis description together with dual AR5_CCS arms.
+FiveAges W2R uses the shared W2 chassis (Linkhou S2 V2) and body from `fiveages_w2_common_description`, with dual AR5_CCS arms in this package.
 
 ## 1. Build
 
@@ -49,21 +49,13 @@ colcon build --packages-up-to fiveages_w2r_description --symlink-install
 
 ### 2.2 Component
 
-* Linkhou S2 Base
+* Dual arms (default)
   ```bash
   source ~/ros2_ws/install/setup.bash
   ros2 launch robot_common_launch component.launch.py robot:=fiveages_w2r
   ```
-* Body
-  ```bash
-  source ~/ros2_ws/install/setup.bash
-  ros2 launch robot_common_launch component.launch.py robot:=fiveages_w2r type:=body
-  ```
-* Arms
-  ```bash
-  source ~/ros2_ws/install/setup.bash
-  ros2 launch robot_common_launch component.launch.py robot:=fiveages_w2r type:=arms
-  ```
+
+Chassis (Linkhou S2 V2), body, and head component visualization use `fiveages_w2_common_description` (`type:=linkhou_s2_v2` is default). See [fiveages_w2_common_description/README.md](../fiveages_w2_common_description/README.md).
 
 ## 3. ROS2 Control Demos
 

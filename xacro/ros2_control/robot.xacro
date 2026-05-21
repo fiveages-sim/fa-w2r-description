@@ -9,7 +9,7 @@
 	<xacro:include filename="$(find fiveages_w2r_description)/xacro/robot.xacro"/>
 
 	<xacro:include filename="$(find ar5_ccs_description)/xacro/ros2_control/interfaces.xacro"/>
-	<xacro:include filename="$(find fiveages_body_description)/xacro/ros2_control/body.xacro"/>
+	<xacro:include filename="$(find fiveages_w2_common_description)/xacro/ros2_control/body.xacro"/>
 
 	<xacro:if value="${is_real_hardware}">
 		<ros2_control name="ar5_left_system" type="system">
