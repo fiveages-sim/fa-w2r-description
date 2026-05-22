@@ -43,7 +43,7 @@ controller_manager:
 ocs2_arm_controller:
   ros__parameters:
     # Joint configuration
-    update_rate: 250  # Hz
+    update_rate: 500  # Hz
     mpc_frequency: 100
     info_file_name: split_gripper
     joints:
@@ -93,7 +93,7 @@ ocs2_wbc_controller:
     world_frame: world
     base_frame: base_footprint
     # Joint configuration
-    update_rate: 250  # Hz
+    update_rate: 500  # Hz
     mpc_frequency: 100
     info_file_name: fixed_base
     # 关节顺序须与 fixed_base.info 的 arm 状态向量一致：

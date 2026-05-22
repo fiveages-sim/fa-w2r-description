@@ -6,6 +6,8 @@ controller_manager:
 
 ocs2_arm_controller:
   ros__parameters:
+    update_rate: 500  # Hz
+    mpc_frequency: 100
     robot_type: arms_rg75_heavy
 
     home_1: [0.16, 1.32, -1.43, 1.1, -0.29, 0.49, -0.02,
@@ -13,6 +15,8 @@ ocs2_arm_controller:
 
 ocs2_wbc_controller:
   ros__parameters:
+    update_rate: 500  # Hz
+    mpc_frequency: 100
     info_file_name: task_arm
     joints:
       - body_joint1
