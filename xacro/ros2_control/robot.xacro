@@ -16,6 +16,8 @@
 			<hardware>
 				<plugin>rokae_ros2_control/RokaeHardware</plugin>
 				<param name="arm_ip">192.168.1.160</param>
+				<param name="ctrl_mode">POSITION</param>
+				<param name="joint_impedance">200,200,200,200,20,20,20</param>
 				<param name="local_ip">192.168.1.233</param>
 			</hardware>
 			<xacro:ar5_interfaces name="left"/>
@@ -33,6 +35,8 @@
 			<hardware>
 				<plugin>rokae_ros2_control/RokaeHardware</plugin>
 				<param name="arm_ip">192.168.1.161</param>
+				<param name="ctrl_mode">POSITION</param>
+				<param name="joint_impedance">200,200,200,200,20,20,20</param>
 				<param name="local_ip">192.168.1.233</param>
 			</hardware>
 			<xacro:ar5_interfaces name="right"/>
