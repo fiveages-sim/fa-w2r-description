@@ -200,16 +200,16 @@ inputCost
 
 endEffector
 {
-    dualArmMode true
-    muPosition                      10.0
-    muOrientation                   5.0
+    dualArmMode                     true
+    muPosition                      100.0
+    muOrientation                   50.0
 }
 
 finalEndEffector
 {
-    dualArmMode true
-    muPosition                      20.0
-    muOrientation                   10.0
+    dualArmMode                     true
+    muPosition                      200.0
+    muOrientation                   100.0
 }
 
 ;=============================================================================

@@ -249,14 +249,16 @@ inputCost
 
 endEffector
 {
-    muPosition                      10.0
-    muOrientation                   5.0
+    dualArmMode                     true
+    muPosition                      100.0
+    muOrientation                   50.0
 }
 
 finalEndEffector
 {
-    muPosition                      10.0
-    muOrientation                   5.0
+    dualArmMode                     true
+    muPosition                      200.0
+    muOrientation                   100.0
 }
 
 ;=============================================================================
@@ -278,8 +280,8 @@ bodyRelative
 bimanualCoupling
 {
     activate                        true
-    muPosition                      5.0
-    muOrientation                   5.0
+    muPosition                      100.0
+    muOrientation                   50.0
 }
 
 ;=============================================================================
