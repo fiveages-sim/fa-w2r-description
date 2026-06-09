@@ -51,10 +51,10 @@
 		<ros2_control name="ar5_right_system" type="system">
 			<hardware>
 				<plugin>rokae_ros2_control/RokaeHardware</plugin>
-				<param name="arm_ip">192.168.1.161</param>
+				<param name="arm_ip">192.168.2.161</param>
 				<param name="ctrl_mode">${rokae_ctrl_mode}</param>
 				<param name="joint_impedance">200,200,200,200,20,20,20</param>
-				<param name="local_ip">192.168.1.233</param>
+				<param name="local_ip">192.168.2.234</param>
 				<xacro:if value="${right_gripper_type == 'rg75'}">
 					<param name="gripper_type">jodell</param>
 					<param name="gripper_torque_scale">1.0</param>
