@@ -1,122 +1,148 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+    <xacro:arg name="collider" default="simple"/>
 
-    <xacro:macro name="EndEffectors" params="hand_type:='' gripper_type:=''">
+    <!-- Eager includes so collider is configured once at file scope. -->
+    <xacro:include filename="$(find jodell_description)/xacro/RG75-300.xacro"/>
+    <xacro:include filename="$(find changingtek_description)/xacro/AG2F90-C.xacro"/>
 
-        <!-- Note: 
-             - gripper_type 不为空时表示使用夹爪（保持原有逻辑）
-             - hand_type 只在需要区分灵巧手时使用（如 linkerhand_o6）
-             - 两者都为空时表示无末端执行器配置
-        -->
+    <xacro:macro name="Ocs2SideEefFrame" params="side parent_link">
+        <link name="${side}_eef"/>
+        <joint name="${side}_eef_joint" type="fixed">
+            <parent link="${parent_link}"/>
+            <child link="${side}_eef"/>
+        </joint>
+    </xacro:macro>
 
-        <!-- 无末端执行器配置 -->
-        <xacro:if value="${hand_type == '' and gripper_type == ''}">
-            <link name="left_eef"/>
-            <link name="right_eef"/>
-
-            <joint name="left_eef_joint" type="fixed">
-                <parent link="left_tcp"/>
-                <child link="left_eef"/>
-            </joint>
-
-            <joint name="right_eef_joint" type="fixed">
-                <parent link="right_tcp"/>
-                <child link="right_eef"/>
-            </joint>
-        </xacro:if>
-
-        <!-- 夹爪类型：gripper_type 不为空即表示使用夹爪 -->
-        <xacro:if value="${gripper_type == 'ag2f90_c' or gripper_type == 'ag2f90_d'}">
-            <xacro:include filename="$(find changingtek_description)/xacro/AG2F90-C.xacro"/>
-            <xacro:AG2F90-C name="left" use_flange="true"/>
-            <joint name="left_gripper_fix" type="fixed">
-                <parent link="left_tcp"/>
-                <child link="left_flange"/>
-                <origin xyz="0 0 0.0045"/>
-            </joint>
-
-            <xacro:AG2F90-C name="right" use_flange="true"/>
-            <joint name="right_gripper_fix" type="fixed">
-                <parent link="right_tcp"/>
-                <child link="right_flange"/>
-                <origin xyz="0 0 0.0045"/>
-            </joint>
-        </xacro:if>
-
-        <xacro:if value="${gripper_type == 'rg75'}">
-            <xacro:include filename="$(find jodell_description)/xacro/RG75-300.xacro"/>
-            <xacro:RG75-300 name="left" use_flange="true" pad="${selected_gripper_pad}"/>
-            <xacro:RG75-300 name="right" use_flange="true" pad="${selected_gripper_pad}"/>
-
-            <joint name="left_gripper_base_joint" type="fixed">
-                <parent link="left_tcp"/>
-                <child link="left_flange"/>
-                <xacro:if value="${selected_gripper_pad == 'heavy_carry'}">
-                    <origin rpy="0 0 ${PI/2}"/>
-                </xacro:if>
-            </joint>
-
-            <joint name="right_gripper_base_joint" type="fixed">
-                <parent link="right_tcp"/>
-                <child link="right_flange"/>
-                <xacro:if value="${selected_gripper_pad == 'heavy_carry'}">
-                    <origin rpy="0 0 ${PI/2}"/>
-                </xacro:if>
-            </joint>
-        </xacro:if>
-
-        <!-- 灵巧手类型 -->
+    <xacro:macro name="SideEndEffectorLinkerHand" params="side hand_type eef_fixed_joints">
         <xacro:if value="${hand_type == 'linkerhand_o6'}">
             <xacro:include filename="$(find linkerhand_description)/xacro/o6.xacro"/>
-            <xacro:LinkerHandO6 name="left_hand" direction="1" use_flange="true" fixed_joints="false"/>
-            <joint name="left_hand_base_joint" type="fixed">
-                <origin xyz="0 0 0.0045" rpy="0 0 ${PI}"/>
-                <parent link="left_tcp"/>
-                <child link="left_hand_flange"/>
-            </joint>
-
-            <xacro:LinkerHandO6 name="right_hand" direction="-1" use_flange="true" fixed_joints="false"/>
-            <joint name="right_hand_base_joint" type="fixed">
-                <parent link="right_tcp"/>
-                <child link="right_hand_flange"/>
-                <origin xyz="0 0 0.0045"/>
+            <xacro:LinkerHandO6 name="${side}_hand" direction="${1 if side == 'left' else -1}" use_flange="true" fixed_joints="${eef_fixed_joints}"/>
+            <joint name="${side}_hand_base_joint" type="fixed">
+                <xacro:if value="${side == 'left'}">
+                    <origin xyz="0 0 0.0045" rpy="0 0 ${PI}"/>
+                </xacro:if>
+                <xacro:if value="${side == 'right'}">
+                    <origin xyz="0 0 0.0045"/>
+                </xacro:if>
+                <parent link="${side}_tcp"/>
+                <child link="${side}_hand_flange"/>
             </joint>
         </xacro:if>
 
         <xacro:if value="${hand_type == 'linkerhand_o7'}">
             <xacro:include filename="$(find linkerhand_description)/xacro/o7.xacro"/>
-            <xacro:LinkerHandO7 name="left_hand" direction="1" use_flange="true" fixed_joints="false"/>
-            <joint name="left_hand_base_joint" type="fixed">
-                <origin rpy="0 0 ${PI/2}"/>
-                <parent link="left_tcp"/>
-                <child link="left_hand_flange"/>
-            </joint>
-
-            <xacro:LinkerHandO7 name="right_hand" direction="-1" use_flange="true" fixed_joints="false"/>
-            <joint name="right_hand_base_joint" type="fixed">
-                <origin rpy="0 0 ${-PI/2}"/>
-                <parent link="right_tcp"/>
-                <child link="right_hand_flange"/>
+            <xacro:LinkerHandO7 name="${side}_hand" direction="${1 if side == 'left' else -1}" use_flange="true" fixed_joints="${eef_fixed_joints}"/>
+            <joint name="${side}_hand_base_joint" type="fixed">
+                <xacro:if value="${side == 'left'}">
+                    <origin rpy="0 0 ${PI/2}"/>
+                </xacro:if>
+                <xacro:if value="${side == 'right'}">
+                    <origin rpy="0 0 ${-PI/2}"/>
+                </xacro:if>
+                <parent link="${side}_tcp"/>
+                <child link="${side}_hand_flange"/>
             </joint>
         </xacro:if>
 
-        <!-- 灵巧手类型 -->
         <xacro:if value="${hand_type == 'linkerhand_l6'}">
             <xacro:include filename="$(find linkerhand_description)/xacro/l6.xacro"/>
-            <xacro:LinkerHandL6 name="left_hand" direction="1" use_flange="true" fixed_joints="false"/>
-            <joint name="left_hand_base_joint" type="fixed">
-                <origin xyz="0 0 0.0045" rpy="0 0 ${PI}"/>
-                <parent link="left_tcp"/>
-                <child link="left_hand_flange"/>
-            </joint>
-
-            <xacro:LinkerHandL6 name="right_hand" direction="-1" use_flange="true" fixed_joints="false"/>
-            <joint name="right_hand_base_joint" type="fixed">
-                <parent link="right_tcp"/>
-                <child link="right_hand_flange"/>
-                <origin xyz="0 0 0.0045"/>
+            <xacro:LinkerHandL6 name="${side}_hand" direction="${1 if side == 'left' else -1}" use_flange="true" fixed_joints="${eef_fixed_joints}"/>
+            <joint name="${side}_hand_base_joint" type="fixed">
+                <xacro:if value="${side == 'left'}">
+                    <origin xyz="0 0 0.0045" rpy="0 0 ${PI}"/>
+                </xacro:if>
+                <xacro:if value="${side == 'right'}">
+                    <origin xyz="0 0 0.0045"/>
+                </xacro:if>
+                <parent link="${side}_tcp"/>
+                <child link="${side}_hand_flange"/>
             </joint>
         </xacro:if>
 
+        <!-- LinkerHand O6/L6/O7: built-in ${side}_hand_eef; alias ${side}_eef for OCS2 / task.info. -->
+        <xacro:if value="${hand_type == 'linkerhand_o6' or hand_type == 'linkerhand_l6' or hand_type == 'linkerhand_o7'}">
+            <link name="${side}_eef"/>
+            <joint name="${side}_eef_joint" type="fixed">
+                <parent link="${side}_hand_eef"/>
+                <child link="${side}_eef"/>
+            </joint>
+        </xacro:if>
+    </xacro:macro>
+
+    <xacro:macro name="SideEndEffector" params="side hand_type gripper_type gripper_pad eef_fixed_joints:=false">
+        <!-- OCS2 planning URDF: no actuated EEF DOF (avoids per-tool removeJoints in .info). -->
+        <xacro:if value="${eef_fixed_joints}">
+            <xacro:if value="${hand_type == 'linkerhand_o6' or hand_type == 'linkerhand_o7' or hand_type == 'linkerhand_l6'}">
+                <xacro:SideEndEffectorLinkerHand side="${side}" hand_type="${hand_type}" eef_fixed_joints="true"/>
+            </xacro:if>
+            <xacro:unless value="${hand_type == 'linkerhand_o6' or hand_type == 'linkerhand_o7' or hand_type == 'linkerhand_l6'}">
+                <xacro:if value="${gripper_type == 'ag2f90_c' or gripper_type == 'ag2f90_d'}">
+                    <xacro:AG2F90-C name="${side}" use_flange="true" pad="${gripper_pad}" kinematic_only="true"/>
+                    <joint name="${side}_gripper_fix" type="fixed">
+                        <parent link="${side}_tcp"/>
+                        <child link="${side}_flange"/>
+                        <origin xyz="0 0 0.0045"/>
+                    </joint>
+                </xacro:if>
+                <xacro:if value="${gripper_type == 'rg75'}">
+                    <xacro:RG75-300 name="${side}" use_flange="true" pad="${gripper_pad}" kinematic_only="true"/>
+                    <joint name="${side}_gripper_base_joint" type="fixed">
+                        <parent link="${side}_tcp"/>
+                        <child link="${side}_flange"/>
+                        <xacro:if value="${gripper_pad == 'heavy_carry'}">
+                            <origin rpy="0 0 ${PI/2}"/>
+                        </xacro:if>
+                    </joint>
+                </xacro:if>
+                <xacro:if value="${gripper_type == '' and hand_type == ''}">
+                    <xacro:Ocs2SideEefFrame side="${side}" parent_link="${side}_tcp"/>
+                </xacro:if>
+            </xacro:unless>
+        </xacro:if>
+
+        <xacro:unless value="${eef_fixed_joints}">
+            <xacro:if value="${hand_type == '' and gripper_type == ''}">
+                <xacro:Ocs2SideEefFrame side="${side}" parent_link="${side}_tcp"/>
+            </xacro:if>
+
+            <xacro:if value="${gripper_type == 'ag2f90_c' or gripper_type == 'ag2f90_d'}">
+                <xacro:AG2F90-C name="${side}" use_flange="true" pad="${gripper_pad}"/>
+                <joint name="${side}_gripper_fix" type="fixed">
+                    <parent link="${side}_tcp"/>
+                    <child link="${side}_flange"/>
+                    <origin xyz="0 0 0.0045"/>
+                </joint>
+            </xacro:if>
+
+            <xacro:if value="${gripper_type == 'rg75'}">
+                <xacro:RG75-300 name="${side}" use_flange="true" pad="${gripper_pad}"/>
+                <joint name="${side}_gripper_base_joint" type="fixed">
+                    <parent link="${side}_tcp"/>
+                    <child link="${side}_flange"/>
+                    <xacro:if value="${gripper_pad == 'heavy_carry'}">
+                        <origin rpy="0 0 ${PI/2}"/>
+                    </xacro:if>
+                </joint>
+            </xacro:if>
+
+            <xacro:SideEndEffectorLinkerHand side="${side}" hand_type="${hand_type}" eef_fixed_joints="false"/>
+        </xacro:unless>
+    </xacro:macro>
+
+    <xacro:macro name="EndEffectors"
+                 params="eef_fixed_joints:=false
+                         left_hand_type:='' left_gripper_type:='' left_gripper_pad:='default'
+                         right_hand_type:='' right_gripper_type:='' right_gripper_pad:='default'">
+        <xacro:SideEndEffector side="left"
+                               eef_fixed_joints="${eef_fixed_joints}"
+                               hand_type="${left_hand_type}"
+                               gripper_type="${left_gripper_type}"
+                               gripper_pad="${left_gripper_pad}"/>
+        <xacro:SideEndEffector side="right"
+                               eef_fixed_joints="${eef_fixed_joints}"
+                               hand_type="${right_hand_type}"
+                               gripper_type="${right_gripper_type}"
+                               gripper_pad="${right_gripper_pad}"/>
     </xacro:macro>
 </robot>

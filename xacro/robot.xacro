@@ -5,43 +5,28 @@
     <xacro:arg name="chassis_joints_movable" default="false"/>
     <xacro:arg name="variant" default=""/>
 
-    <!-- 从 type 参数解析出 hand_type 和 gripper_type -->
+    <!-- End-effector selection:
+         - type is the symmetric default.
+         - left_type/right_type can override each side independently.
+         - eef_fixed_joints is used by OCS2 planning URDF generation. -->
     <xacro:arg name="type" default=""/>
+    <xacro:arg name="left_type" default=""/>
+    <xacro:arg name="right_type" default=""/>
+    <xacro:arg name="eef_fixed_joints" default="false"/>
     <xacro:property name="type_arg" value="$(arg type)"/>
+    <xacro:property name="left_type_arg" value="$(arg left_type)"/>
+    <xacro:property name="right_type_arg" value="$(arg right_type)"/>
+    <xacro:property name="effective_left_type" value="${left_type_arg if left_type_arg != '' else type_arg}"/>
+    <xacro:property name="effective_right_type" value="${right_type_arg if right_type_arg != '' else type_arg}"/>
 
-    <!-- 默认值 -->
-    <xacro:property name="selected_hand_type" value=""/>
-    <xacro:property name="selected_gripper_type" value=""/>
-    <xacro:property name="selected_gripper_pad" value="default"/>
+    <xacro:include filename="$(find fiveages_w2r_description)/xacro/eef_type_resolver.xacro"/>
+    <xacro:set_side_eef_types side="left" type_key="${effective_left_type}"/>
+    <xacro:set_side_eef_types side="right" type_key="${effective_right_type}"/>
 
-    <!-- 从 type 解析 hand_type 和 gripper_type -->
-    <!-- 夹爪类型：selected_gripper_type 不为空即表示使用夹爪 -->
-    <xacro:if value="${type_arg == 'rg75'}">
-        <xacro:property name="selected_gripper_type" value="rg75"/>
-    </xacro:if>
-    <xacro:if value="${type_arg == 'rg75_heavy'}">
-        <xacro:property name="selected_gripper_type" value="rg75"/>
-        <xacro:property name="selected_gripper_pad" value="heavy_carry"/>
-    </xacro:if>
-    <xacro:if value="${type_arg == 'ag2f90'}">
-        <xacro:property name="selected_gripper_type" value="ag2f90_d"/>
-    </xacro:if>
-    <xacro:if value="${type_arg == 'ag2f90_c'}">
-        <xacro:property name="selected_gripper_type" value="ag2f90_c"/>
-    </xacro:if>
-    <xacro:if value="${type_arg == 'ag2f90_d'}">
-        <xacro:property name="selected_gripper_type" value="ag2f90_d"/>
-    </xacro:if>
-    <!-- 灵巧手类型 -->
-    <xacro:if value="${type_arg == 'linkerhand_o6'}">
-        <xacro:property name="selected_hand_type" value="linkerhand_o6"/>
-    </xacro:if>
-    <xacro:if value="${type_arg == 'linkerhand_l6'}">
-        <xacro:property name="selected_hand_type" value="linkerhand_l6"/>
-    </xacro:if>
-    <xacro:if value="${type_arg == 'linkerhand_o7'}">
-        <xacro:property name="selected_hand_type" value="linkerhand_o7"/>
-    </xacro:if>
+    <!-- Backward-compatible symmetric aliases for existing ros2_control/config consumers. -->
+    <xacro:property name="selected_hand_type" value="${left_hand_type if left_hand_type == right_hand_type else ''}"/>
+    <xacro:property name="selected_gripper_type" value="${left_gripper_type if left_gripper_type == right_gripper_type else ''}"/>
+    <xacro:property name="selected_gripper_pad" value="${left_gripper_pad if left_gripper_pad == right_gripper_pad else 'default'}"/>
 
     <xacro:include filename="$(find fiveages_w2_common_description)/xacro/components/linkhou_s2_v2.xacro"/>
     <xacro:linkhou_s2 joints_movable="$(arg chassis_joints_movable)" variant="$(arg variant)"/>
@@ -70,5 +55,12 @@
     <xacro:Arm name="right" direction="-1" collider="$(arg collider)"/>
 
     <xacro:include filename="$(find fiveages_w2r_description)/xacro/eefs.xacro"/>
-    <xacro:EndEffectors hand_type="${selected_hand_type}" gripper_type="${selected_gripper_type}"/>
+    <xacro:EndEffectors
+        eef_fixed_joints="$(arg eef_fixed_joints)"
+        left_hand_type="${left_hand_type}"
+        left_gripper_type="${left_gripper_type}"
+        left_gripper_pad="${left_gripper_pad}"
+        right_hand_type="${right_hand_type}"
+        right_gripper_type="${right_gripper_type}"
+        right_gripper_pad="${right_gripper_pad}"/>
 </robot>

@@ -2,9 +2,11 @@
 <robot name="fiveages_w2r" xmlns:xacro="http://www.ros.org/wiki/xacro">
 
 	<xacro:arg name="ros2_control_hardware_type" default="mock_components"/>
+	<xacro:arg name="arm_ctrl_mode" default="position"/>
 
 	<xacro:property name="is_real_hardware" value="${'$(arg ros2_control_hardware_type)' == 'real' or '$(arg ros2_control_hardware_type)' == 'real_usb'}"/>
 	<xacro:property name="ee_drive_type" value="${'usb' if '$(arg ros2_control_hardware_type)' == 'real_usb' else ''}"/>
+	<xacro:property name="rokae_ctrl_mode" value="${'JOINT_IMPEDANCE' if '$(arg arm_ctrl_mode)' == 'joint_impedance' else 'POSITION'}"/>
 
 	<xacro:include filename="$(find fiveages_w2r_description)/xacro/robot.xacro"/>
 
@@ -16,15 +18,15 @@
 			<hardware>
 				<plugin>rokae_ros2_control/RokaeHardware</plugin>
 				<param name="arm_ip">192.168.1.160</param>
-				<param name="ctrl_mode">POSITION</param>
+				<param name="ctrl_mode">${rokae_ctrl_mode}</param>
 				<param name="joint_impedance">200,200,200,200,20,20,20</param>
 				<param name="local_ip">192.168.1.233</param>
-				<xacro:if value="${selected_gripper_type == 'rg75'}">
+				<xacro:if value="${left_gripper_type == 'rg75'}">
 					<param name="gripper_type">jodell</param>
 					<param name="gripper_torque_scale">1.0</param>
 					<param name="gripper_velocity">100</param>
 				</xacro:if>
-				<xacro:if value="${selected_gripper_type == 'ag2f90_d'}">
+				<xacro:if value="${left_gripper_type == 'ag2f90_d'}">
 					<param name="gripper_type">ag2f90_d</param>
 					<param name="gripper_slave_id">1</param>
 					<param name="gripper_close_pos">9000</param>
@@ -36,7 +38,7 @@
 				</xacro:if>
 			</hardware>
 			<xacro:ar5_interfaces name="left"/>
-			<xacro:if value="${selected_gripper_type != ''}">
+			<xacro:if value="${left_gripper_type != ''}">
 				<joint name="left_gripper_joint">
 					<command_interface name="position"/>
 					<state_interface name="position">
@@ -50,15 +52,15 @@
 			<hardware>
 				<plugin>rokae_ros2_control/RokaeHardware</plugin>
 				<param name="arm_ip">192.168.1.161</param>
-				<param name="ctrl_mode">POSITION</param>
+				<param name="ctrl_mode">${rokae_ctrl_mode}</param>
 				<param name="joint_impedance">200,200,200,200,20,20,20</param>
 				<param name="local_ip">192.168.1.233</param>
-				<xacro:if value="${selected_gripper_type == 'rg75'}">
+				<xacro:if value="${right_gripper_type == 'rg75'}">
 					<param name="gripper_type">jodell</param>
 					<param name="gripper_torque_scale">1.0</param>
 					<param name="gripper_velocity">100</param>
 				</xacro:if>
-				<xacro:if value="${selected_gripper_type == 'ag2f90_d'}">
+				<xacro:if value="${right_gripper_type == 'ag2f90_d'}">
 					<param name="gripper_type">ag2f90_d</param>
 					<param name="gripper_slave_id">1</param>
 					<param name="gripper_close_pos">9000</param>
@@ -70,7 +72,7 @@
 				</xacro:if>
 			</hardware>
 			<xacro:ar5_interfaces name="right"/>
-			<xacro:if value="${selected_gripper_type != ''}">
+			<xacro:if value="${right_gripper_type != ''}">
 				<joint name="right_gripper_joint">
 					<command_interface name="position"/>
 					<state_interface name="position">
@@ -96,43 +98,51 @@
 
 		<!-- 灵巧手接口：USB 模式（hardware=real_usb，modbus_ros2_control），直接内联 ros2_control 配置 -->
 		<xacro:if value="${ee_drive_type == 'usb'}">
-			<xacro:if value="${selected_hand_type in ('linkerhand_o6', 'linkerhand_l6', 'linkerhand_o7')}">
-				<xacro:property name="usb_hand_series" value="${str('7' if selected_hand_type == 'linkerhand_o7' else '6')}"/>
-				<xacro:if value="${str(usb_hand_series) == '6'}">
+			<xacro:if value="${left_hand_type in ('linkerhand_o6', 'linkerhand_l6', 'linkerhand_o7')}">
+				<xacro:property name="left_usb_hand_series" value="${str('7' if left_hand_type == 'linkerhand_o7' else '6')}"/>
+				<xacro:if value="${str(left_usb_hand_series) == '6'}">
 					<xacro:include filename="$(find linkerhand_description)/xacro/ros2_control/o6.xacro"/>
 				</xacro:if>
-				<xacro:if value="${str(usb_hand_series) == '7'}">
+				<xacro:if value="${str(left_usb_hand_series) == '7'}">
 					<xacro:include filename="$(find linkerhand_description)/xacro/ros2_control/o7.xacro"/>
 				</xacro:if>
-
-				<ros2_control name="linkerhand_${usb_hand_series}_left_system" type="system">
+				<ros2_control name="linkerhand_${left_usb_hand_series}_left_system" type="system">
 					<hardware>
 						<plugin>modbus_ros2_control/DexterousHandHardware</plugin>
 						<param name="serial_port">/dev/ttyUSB0</param>
-						<param name="hand_type">${selected_hand_type}</param>
+						<param name="hand_type">${left_hand_type}</param>
 						<param name="hand_side">left</param>
 						<param name="max_speed_ratio">1.0</param>
 					</hardware>
-					<xacro:if value="${str(usb_hand_series) == '6'}">
+					<xacro:if value="${str(left_usb_hand_series) == '6'}">
 						<xacro:linkerhand_o6_interfaces name="left_hand"/>
 					</xacro:if>
-					<xacro:if value="${str(usb_hand_series) == '7'}">
+					<xacro:if value="${str(left_usb_hand_series) == '7'}">
 						<xacro:linkerhand_o7_interfaces name="left_hand"/>
 					</xacro:if>
 				</ros2_control>
+			</xacro:if>
 
-				<ros2_control name="linkerhand_${usb_hand_series}_right_system" type="system">
+			<xacro:if value="${right_hand_type in ('linkerhand_o6', 'linkerhand_l6', 'linkerhand_o7')}">
+				<xacro:property name="right_usb_hand_series" value="${str('7' if right_hand_type == 'linkerhand_o7' else '6')}"/>
+				<xacro:if value="${str(right_usb_hand_series) == '6'}">
+					<xacro:include filename="$(find linkerhand_description)/xacro/ros2_control/o6.xacro"/>
+				</xacro:if>
+				<xacro:if value="${str(right_usb_hand_series) == '7'}">
+					<xacro:include filename="$(find linkerhand_description)/xacro/ros2_control/o7.xacro"/>
+				</xacro:if>
+				<ros2_control name="linkerhand_${right_usb_hand_series}_right_system" type="system">
 					<hardware>
 						<plugin>modbus_ros2_control/DexterousHandHardware</plugin>
 						<param name="serial_port">/dev/ttyUSB2</param>
-						<param name="hand_type">${selected_hand_type}</param>
+						<param name="hand_type">${right_hand_type}</param>
 						<param name="hand_side">right</param>
 						<param name="max_speed_ratio">1.0</param>
 					</hardware>
-					<xacro:if value="${str(usb_hand_series) == '6'}">
+					<xacro:if value="${str(right_usb_hand_series) == '6'}">
 						<xacro:linkerhand_o6_interfaces name="right_hand"/>
 					</xacro:if>
-					<xacro:if value="${str(usb_hand_series) == '7'}">
+					<xacro:if value="${str(right_usb_hand_series) == '7'}">
 						<xacro:linkerhand_o7_interfaces name="right_hand"/>
 					</xacro:if>
 				</ros2_control>
@@ -163,28 +173,44 @@
 			<xacro:ar5_interfaces name="left"/>
 			<xacro:ar5_interfaces name="right"/>
 
-			<!-- 夹爪接口：selected_gripper_type 不为空即表示使用夹爪 -->
-			<xacro:if value="${selected_gripper_type == 'rg75'}">
+			<!-- 夹爪接口：按侧启用，支持左右不同末端。 -->
+			<xacro:if value="${left_gripper_type == 'rg75' or right_gripper_type == 'rg75'}">
 				<xacro:include filename="$(find jodell_description)/xacro/ros2_control/RG75-300.xacro"/>
+			</xacro:if>
+			<xacro:if value="${left_gripper_type == 'rg75'}">
 				<xacro:rg75_interfaces name="left"/>
+			</xacro:if>
+			<xacro:if value="${right_gripper_type == 'rg75'}">
 				<xacro:rg75_interfaces name="right"/>
 			</xacro:if>
 
-			<xacro:if value="${selected_gripper_type in ('ag2f90_c', 'ag2f90_d')}">
+			<xacro:if value="${left_gripper_type in ('ag2f90_c', 'ag2f90_d') or right_gripper_type in ('ag2f90_c', 'ag2f90_d')}">
 				<xacro:include filename="$(find changingtek_description)/xacro/ros2_control/AG2F90-C.xacro"/>
+			</xacro:if>
+			<xacro:if value="${left_gripper_type in ('ag2f90_c', 'ag2f90_d')}">
 				<xacro:ag2f90c_interfaces name="left"/>
+			</xacro:if>
+			<xacro:if value="${right_gripper_type in ('ag2f90_c', 'ag2f90_d')}">
 				<xacro:ag2f90c_interfaces name="right"/>
 			</xacro:if>
 
 			<!-- 灵巧手接口 -->
-			<xacro:if value="${selected_hand_type in ['linkerhand_o6', 'linkerhand_l6']}">
+			<xacro:if value="${left_hand_type in ['linkerhand_o6', 'linkerhand_l6'] or right_hand_type in ['linkerhand_o6', 'linkerhand_l6']}">
 				<xacro:include filename="$(find linkerhand_description)/xacro/ros2_control/o6.xacro"/>
+			</xacro:if>
+			<xacro:if value="${left_hand_type in ['linkerhand_o6', 'linkerhand_l6']}">
 				<xacro:linkerhand_o6_interfaces name="left_hand"/>
+			</xacro:if>
+			<xacro:if value="${right_hand_type in ['linkerhand_o6', 'linkerhand_l6']}">
 				<xacro:linkerhand_o6_interfaces name="right_hand"/>
 			</xacro:if>
-			<xacro:if value="${selected_hand_type == 'linkerhand_o7'}">
+			<xacro:if value="${left_hand_type == 'linkerhand_o7' or right_hand_type == 'linkerhand_o7'}">
 				<xacro:include filename="$(find linkerhand_description)/xacro/ros2_control/o7.xacro"/>
+			</xacro:if>
+			<xacro:if value="${left_hand_type == 'linkerhand_o7'}">
 				<xacro:linkerhand_o7_interfaces name="left_hand"/>
+			</xacro:if>
+			<xacro:if value="${right_hand_type == 'linkerhand_o7'}">
 				<xacro:linkerhand_o7_interfaces name="right_hand"/>
 			</xacro:if>
 
