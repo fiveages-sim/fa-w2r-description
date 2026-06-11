@@ -168,14 +168,14 @@ inputCost
             (3,0)   3.0     ; left_joint4
             (4,0)   1.0     ; left_joint5
             (5,0)   1.0     ; left_joint6
-            (6,0)   1.0     ; left_joint7
+            (6,0)   5.0     ; left_joint7
             (7,0)   3.0     ; right_joint1
             (8,0)   3.0     ; right_joint2
             (9,0)   3.0     ; right_joint3
             (10,0)  3.0     ; right_joint4
             (11,0)  1.0     ; right_joint5
             (12,0)  1.0     ; right_joint6
-            (13,0)  1.0     ; right_joint7
+            (13,0)  5.0     ; right_joint7
         }
     }
 }
@@ -227,8 +227,8 @@ armLock
 jointPositionLimits
 {
     activate                        true
-    mu                              1e-2
-    delta                           1e-3
+    mu                              3e-2
+    delta                           1e-2
 }
 
 ;=============================================================================
