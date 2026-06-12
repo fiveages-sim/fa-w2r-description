@@ -4,7 +4,7 @@ project(fiveages_w2r_description)
 find_package(ament_cmake REQUIRED)
 
 install(
-		DIRECTORY urdf xacro config
+		DIRECTORY xacro config
 		DESTINATION share/${PROJECT_NAME}/
 )
 

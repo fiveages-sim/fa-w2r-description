@@ -45,7 +45,7 @@ ocs2_arm_controller:
     # Joint configuration
     update_rate: 500  # Hz
     mpc_frequency: 100
-    info_file_name: split_gripper
+    info_file_name: task
     joints:
       - left_joint1
       - left_joint2
@@ -67,8 +67,8 @@ ocs2_arm_controller:
     state_interfaces:
       - position
 
-    robot_name: fiveages_w2r
-    robot_type: arms
+    robot_name: ar5_ccs
+    robot_type: dual
     home_duration: 5.0
     movel_trajectory_duration: 6.0
     movej_interpolation_type: doubles
