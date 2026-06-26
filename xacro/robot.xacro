@@ -19,7 +19,7 @@
     <xacro:property name="effective_left_type" value="${left_type_arg if left_type_arg != '' else type_arg}"/>
     <xacro:property name="effective_right_type" value="${right_type_arg if right_type_arg != '' else type_arg}"/>
 
-    <xacro:include filename="$(find fiveages_w2r_description)/xacro/eef_type_resolver.xacro"/>
+    <xacro:include filename="$(find ar5_ccs_description)/xacro/eef_type_resolver.xacro"/>
     <xacro:set_side_eef_types side="left" type_key="${effective_left_type}"/>
     <xacro:set_side_eef_types side="right" type_key="${effective_right_type}"/>
 
@@ -54,7 +54,7 @@
     <xacro:Arm name="left" direction="1" collider="$(arg collider)"/>
     <xacro:Arm name="right" direction="-1" collider="$(arg collider)"/>
 
-    <xacro:include filename="$(find fiveages_w2r_description)/xacro/eefs.xacro"/>
+    <xacro:include filename="$(find ar5_ccs_description)/xacro/eefs.xacro"/>
     <xacro:EndEffectors
         eef_fixed_joints="$(arg eef_fixed_joints)"
         left_hand_type="${left_hand_type}"
