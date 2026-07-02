@@ -31,8 +31,8 @@
 		</joint>
 
 		<xacro:include filename="$(find ar5_ccs_description)/xacro/arm_ccs.xacro"/>
-		<xacro:Arm name="left" direction="1" collider="$(arg collider)"/>
-		<xacro:Arm name="right" direction="-1" collider="$(arg collider)"/>
+		<xacro:AR5_CCS name="left" direction="1" collider="$(arg collider)"/>
+		<xacro:AR5_CCS name="right" direction="-1" collider="$(arg collider)"/>
 	</xacro:if>
 
 </robot>
