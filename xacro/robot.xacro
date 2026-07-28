@@ -4,6 +4,7 @@
     <xacro:arg name="collider" default="convex"/>
     <xacro:arg name="chassis_joints_movable" default="false"/>
     <xacro:arg name="variant" default=""/>
+    <xacro:arg name="arm" default="ar5_ccs"/>
 
     <!-- End-effector selection:
          - type is the symmetric default.
@@ -50,9 +51,16 @@
     </joint>
 
 
-    <xacro:include filename="$(find ar5_ccs_description)/xacro/arm_ccs.xacro"/>
-    <xacro:AR5_CCS name="left" direction="1" collider="$(arg collider)"/>
-    <xacro:AR5_CCS name="right" direction="-1" collider="$(arg collider)"/>
+    <xacro:if value="${'$(arg arm)' == 'ar5_ccs'}">
+        <xacro:include filename="$(find ar5_ccs_description)/xacro/arm_ccs.xacro"/>
+        <xacro:AR5_CCS name="left" direction="1" collider="$(arg collider)"/>
+        <xacro:AR5_CCS name="right" direction="-1" collider="$(arg collider)"/>
+    </xacro:if>
+    <xacro:if value="${'$(arg arm)' == 'ar5_ccs_v2'}">
+        <xacro:include filename="$(find ar5_ccs_description)/xacro/arm_ccs_v2.xacro"/>
+        <xacro:AR5_CCS_V2 name="left" direction="1" collider="$(arg collider)"/>
+        <xacro:AR5_CCS_V2 name="right" direction="-1" collider="$(arg collider)"/>
+    </xacro:if>
 
     <xacro:include filename="$(find ar5_ccs_description)/xacro/eefs.xacro"/>
     <xacro:EndEffectors

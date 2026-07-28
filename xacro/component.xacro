@@ -14,6 +14,7 @@
 	<xacro:property name="PI" value="3.1415926535897931"/>
 	<xacro:arg name="type" default="arms"/>
 	<xacro:arg name="collider" default="convex"/>
+	<xacro:arg name="arm" default="ar5_ccs"/>
 
 	<xacro:if value="${'$(arg type)' == 'arms'}">
 		<link name="arm_base"/>
@@ -30,9 +31,16 @@
 			<origin rpy="${PI/2} ${PI/2} 0" xyz="0 -0.062 0"/>
 		</joint>
 
-		<xacro:include filename="$(find ar5_ccs_description)/xacro/arm_ccs.xacro"/>
-		<xacro:AR5_CCS name="left" direction="1" collider="$(arg collider)"/>
-		<xacro:AR5_CCS name="right" direction="-1" collider="$(arg collider)"/>
+		<xacro:if value="${'$(arg arm)' == 'ar5_ccs'}">
+			<xacro:include filename="$(find ar5_ccs_description)/xacro/arm_ccs.xacro"/>
+			<xacro:AR5_CCS name="left" direction="1" collider="$(arg collider)"/>
+			<xacro:AR5_CCS name="right" direction="-1" collider="$(arg collider)"/>
+		</xacro:if>
+		<xacro:if value="${'$(arg arm)' == 'ar5_ccs_v2'}">
+			<xacro:include filename="$(find ar5_ccs_description)/xacro/arm_ccs_v2.xacro"/>
+			<xacro:AR5_CCS_V2 name="left" direction="1" collider="$(arg collider)"/>
+			<xacro:AR5_CCS_V2 name="right" direction="-1" collider="$(arg collider)"/>
+		</xacro:if>
 	</xacro:if>
 
 </robot>

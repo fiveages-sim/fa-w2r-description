@@ -11,6 +11,15 @@ cd ~/ros2_ws
 colcon build --packages-up-to fiveages_w2r_description --symlink-install
 ```
 
+The arm model defaults to `arm:=ar5_ccs`. Select the second generation with:
+
+```bash
+ros2 launch robot_common_launch humanoid.launch.py robot:=fiveages_w2r arm:=ar5_ccs_v2
+```
+
+The same selection can be stored in `config/robot.local.yaml` as
+`platform.arm: ar5_ccs` or `platform.arm: ar5_ccs_v2`.
+
 ## 2. Visualize the robot
 
 ### 2.1 Full Robot
