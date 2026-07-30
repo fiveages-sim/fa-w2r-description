@@ -17,6 +17,7 @@
 
   <exec_depend>sensor_models</exec_depend>
   <exec_depend>ar5_ccs_description</exec_depend>
+  <exec_depend>ar5_srs_description</exec_depend>
   <exec_depend>jodell_description</exec_depend>
   <exec_depend>changingtek_description</exec_depend>
   <exec_depend>linkerhand_description</exec_depend>
