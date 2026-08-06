@@ -15,6 +15,11 @@
     <xacro:arg name="left_type" default=""/>
     <xacro:arg name="right_type" default=""/>
     <xacro:arg name="eef_fixed_joints" default="false"/>
+    <!-- Optional virtual planning/control frames relative to each arm TCP. -->
+    <xacro:arg name="left_tcp_offset_xyz" default="$(optenv FA_W2R_LEFT_TCP_OFFSET_XYZ 0 0 0)"/>
+    <xacro:arg name="left_tcp_offset_rpy" default="$(optenv FA_W2R_LEFT_TCP_OFFSET_RPY 0 0 0)"/>
+    <xacro:arg name="right_tcp_offset_xyz" default="$(optenv FA_W2R_RIGHT_TCP_OFFSET_XYZ 0 0 0)"/>
+    <xacro:arg name="right_tcp_offset_rpy" default="$(optenv FA_W2R_RIGHT_TCP_OFFSET_RPY 0 0 0)"/>
     <xacro:property name="type_arg" value="$(arg type)"/>
     <xacro:property name="left_type_arg" value="$(arg left_type)"/>
     <xacro:property name="right_type_arg" value="$(arg right_type)"/>
@@ -81,6 +86,21 @@
         <xacro:Arm name="left" direction="1" collider="$(arg collider)"/>
         <xacro:Arm name="right" direction="-1" collider="$(arg collider)"/>
     </xacro:if>
+
+    <!-- These massless fixed links are present even for a zero offset so OCS2
+         can select them by a stable frame name from task_tcp.info. -->
+    <link name="left_tcp_offset"/>
+    <joint name="left_tcp_offset_joint" type="fixed">
+        <parent link="left_tcp"/>
+        <child link="left_tcp_offset"/>
+        <origin xyz="$(arg left_tcp_offset_xyz)" rpy="$(arg left_tcp_offset_rpy)"/>
+    </joint>
+    <link name="right_tcp_offset"/>
+    <joint name="right_tcp_offset_joint" type="fixed">
+        <parent link="right_tcp"/>
+        <child link="right_tcp_offset"/>
+        <origin xyz="$(arg right_tcp_offset_xyz)" rpy="$(arg right_tcp_offset_rpy)"/>
+    </joint>
 
     <xacro:include filename="$(find ar5_ccs_description)/xacro/eefs.xacro"/>
     <xacro:EndEffectors

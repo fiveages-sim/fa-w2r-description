@@ -187,6 +187,63 @@ rollout
 }
 
 ;=============================================================================
+; Custom Joint Lock Constraint
+; 自定义关节锁定模式：按完整输入向量索引把任意关节速度约束为 0
+; 使用模式：
+;   - 初始模式可设置为 HM_DUAL_CUSTOM_LOCK
+;   - 或运行时发送 BODY_CUSTOM_LOCK
+; 输入向量布局：[底盘(2) | 腰部(4) | 左臂(7) | 右臂(7) | 头部(2)]
+; 底盘=0..1, body_joint1~4=2..5, left_joint1~7=6..12,
+; right_joint1~7=13..19, head_joint1~2=20..21
+;=============================================================================
+
+customJointLock
+{
+    activate                        true
+
+    lockedJointIndices
+    {
+        [0] 2                       ; body_joint1 锁定
+        [1] 3                       ; body_joint2 锁定
+        ;[2] 4                      ; body_joint3 锁定示例
+        ;[3] 5                      ; body_joint4 锁定示例
+        ;[4] 6                      ; left_joint1 锁定示例
+        ;[5] 13                     ; right_joint1 锁定示例
+        ;[6] 20                     ; head_joint1 锁定示例
+        ;[7] 21                     ; head_joint2 锁定示例
+    }
+
+    ; waistJointIndices 是 arm 状态内的局部索引，不包含底盘状态偏移
+    ; 仅在 customJointLock 总开关、此子开关及 CUSTOM_LOCKED 模式
+    ; 三个条件同时满足时生效
+    waistPhiPositiveBias
+    {
+        activate                    true
+        waistType                   "three_joint"
+        waistJointIndices
+        {
+            [0] 0                   ; body_joint1
+            [1] 1                   ; body_joint2
+            [2] 2                   ; body_joint3
+        }
+        rotationDirection
+        {
+            (0,0)   1.0
+            (1,0)  -1.0
+            (2,0)   1.0
+        }
+        angleOffset
+        {
+            (0,0)   0.0
+            (1,0)   0.0
+            (2,0)   0.0
+        }
+        lowerBoundRad               0.0
+        mu                          5.0
+    }
+}
+
+;=============================================================================
 ; Body Tracking End Effector
 ;=============================================================================
 
