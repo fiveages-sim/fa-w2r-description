@@ -16,10 +16,10 @@
     <xacro:arg name="right_type" default=""/>
     <xacro:arg name="eef_fixed_joints" default="false"/>
     <!-- Optional virtual planning/control frames relative to each arm TCP. -->
-    <xacro:arg name="left_tcp_offset_xyz" default="$(optenv FA_W2R_LEFT_TCP_OFFSET_XYZ 0 0 0)"/>
-    <xacro:arg name="left_tcp_offset_rpy" default="$(optenv FA_W2R_LEFT_TCP_OFFSET_RPY 0 0 0)"/>
-    <xacro:arg name="right_tcp_offset_xyz" default="$(optenv FA_W2R_RIGHT_TCP_OFFSET_XYZ 0 0 0)"/>
-    <xacro:arg name="right_tcp_offset_rpy" default="$(optenv FA_W2R_RIGHT_TCP_OFFSET_RPY 0 0 0)"/>
+    <xacro:arg name="left_tcp_offset_xyz" default="0 0 0"/>
+    <xacro:arg name="left_tcp_offset_rpy" default="0 0 0"/>
+    <xacro:arg name="right_tcp_offset_xyz" default="0 0 0"/>
+    <xacro:arg name="right_tcp_offset_rpy" default="0 0 0"/>
     <xacro:property name="type_arg" value="$(arg type)"/>
     <xacro:property name="left_type_arg" value="$(arg left_type)"/>
     <xacro:property name="right_type_arg" value="$(arg right_type)"/>

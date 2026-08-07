@@ -216,6 +216,30 @@ Chassis (Linkhou S2 V2), body, and head component visualization use `fiveages_w2
   ros2 launch ocs2_arm_controller split_body.launch.py robot:=fiveages_w2r hardware:=real
   ```
 
+### 4.1 Machine profile and virtual TCP
+
+Pass any machine profile with `robot_profile:=/path/to/robot.local.yaml`. Virtual TCP offsets use the common profile schema:
+
+```yaml
+defaults:
+  tcp_offset:
+    xyz: "0 0 0.10"             # metres; symmetric
+    rpy: "0 0 ${PI/2}"          # radians; expressions are supported
+    # Or: left_xyz / left_rpy / right_xyz / right_rpy
+control:
+  patch:
+    ocs2_arm_controller:
+      ros__parameters:
+        left_ee_frame: left_tcp_offset
+        right_ee_frame: right_tcp_offset
+    ocs2_wbc_controller:
+      ros__parameters:
+        left_ee_frame: left_tcp_offset
+        right_ee_frame: right_tcp_offset
+```
+
+Launch arguments override the profile. Symmetric arguments are `tcp_offset_xyz` / `tcp_offset_rpy`; per-side arguments are `left_tcp_offset_xyz`, `left_tcp_offset_rpy`, `right_tcp_offset_xyz`, and `right_tcp_offset_rpy`. Precedence is CLI > profile > xacro default.
+
 ## 5. Navigation (Isaac Sim / Point-Cloud Lidar)
 
 The base obstacle perception uses front and rear lidar point clouds: `/fl_lidar/point_cloud` and `/rr_lidar/point_cloud`. See `config/nav2/nav2_params_isaac_gt.yaml` for the active configuration.
