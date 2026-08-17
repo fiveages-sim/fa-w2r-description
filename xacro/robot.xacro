@@ -2,10 +2,10 @@
 <robot name="FiveAges W2r" xmlns:xacro="http://www.ros.org/wiki/xacro">
 
     <xacro:arg name="collider" default="simple"/>
-    <!-- Keep the W2 platform selection independent from the AR5 arm variant. -->
+    <!-- Keep chassis selection independent from the dual-arm kit. -->
     <xacro:arg name="chassis" default="linkhou_s2"/>
     <xacro:arg name="chassis_joints_movable" default="false"/>
-    <xacro:arg name="variant" default="base_ar5_ccs"/>
+    <xacro:arg name="arms" default="ar5_ccs_v2"/>
 
     <!-- End-effector selection:
          - type is the symmetric default.
@@ -35,7 +35,8 @@
     <xacro:property name="selected_gripper_type" value="${left_gripper_type if left_gripper_type == right_gripper_type else ''}"/>
     <xacro:property name="selected_gripper_pad" value="${left_gripper_pad if left_gripper_pad == right_gripper_pad else 'default'}"/>
 
-    <!-- Chassis, body and head intentionally match fiveages_w2_description. -->
+    <!-- Chassis, body and head match fiveages_w2_description.
+         OEM skin is implied by chassis:=linkhou_s2_sinopec; there is no launch variant arg. -->
     <xacro:property name="chassis_arg" value="$(arg chassis)"/>
     <xacro:property name="platform_variant" value=""/>
     <xacro:if value="${chassis_arg == 'linkhou_s2_sinopec'}">
@@ -71,17 +72,17 @@
     </joint>
 
 
-    <xacro:if value="${'$(arg variant)' != 'base_ar5_ccs_v2' and '$(arg variant)' != 'base_ar5_srs'}">
+    <xacro:if value="${'$(arg arms)' == 'ar5_ccs'}">
         <xacro:include filename="$(find ar5_ccs_description)/xacro/arm_ccs.xacro"/>
         <xacro:AR5_CCS name="left" direction="1" collider="$(arg collider)"/>
         <xacro:AR5_CCS name="right" direction="-1" collider="$(arg collider)"/>
     </xacro:if>
-    <xacro:if value="${'$(arg variant)' == 'base_ar5_ccs_v2'}">
+    <xacro:if value="${'$(arg arms)' == 'ar5_ccs_v2'}">
         <xacro:include filename="$(find ar5_ccs_description)/xacro/arm_ccs_v2.xacro"/>
         <xacro:AR5_CCS_V2 name="left" direction="1" collider="$(arg collider)"/>
         <xacro:AR5_CCS_V2 name="right" direction="-1" collider="$(arg collider)"/>
     </xacro:if>
-    <xacro:if value="${'$(arg variant)' == 'base_ar5_srs'}">
+    <xacro:if value="${'$(arg arms)' == 'ar5_srs'}">
         <xacro:include filename="$(find ar5_srs_description)/xacro/arm_srs.xacro"/>
         <xacro:Arm name="left" direction="1" collider="$(arg collider)"/>
         <xacro:Arm name="right" direction="-1" collider="$(arg collider)"/>

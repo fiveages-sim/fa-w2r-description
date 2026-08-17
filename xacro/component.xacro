@@ -5,6 +5,7 @@
 
   Supported types (arg "type"):
     - arms (default): dual AR5 arms on arm_base
+  Dual-arm kit: arms:=ar5_ccs / ar5_ccs_v2 / ar5_srs (default ar5_ccs_v2).
 
   Chassis, body, and head use fiveages_w2_common_description — see
   fiveages_w2_common_description/xacro/component.xacro (robot:=fiveages_w2_common).
@@ -14,7 +15,7 @@
 	<xacro:property name="PI" value="3.1415926535897931"/>
 	<xacro:arg name="type" default="arms"/>
 	<xacro:arg name="collider" default="convex"/>
-	<xacro:arg name="variant" default="base_ar5_ccs"/>
+	<xacro:arg name="arms" default="ar5_ccs_v2"/>
 
 	<xacro:if value="${'$(arg type)' == 'arms'}">
 		<link name="arm_base"/>
@@ -31,17 +32,17 @@
 			<origin rpy="${PI/2} ${PI/2} 0" xyz="0 -0.062 0"/>
 		</joint>
 
-		<xacro:if value="${'$(arg variant)' != 'base_ar5_ccs_v2' and '$(arg variant)' != 'base_ar5_srs'}">
+		<xacro:if value="${'$(arg arms)' == 'ar5_ccs'}">
 			<xacro:include filename="$(find ar5_ccs_description)/xacro/arm_ccs.xacro"/>
 			<xacro:AR5_CCS name="left" direction="1" collider="$(arg collider)"/>
 			<xacro:AR5_CCS name="right" direction="-1" collider="$(arg collider)"/>
 		</xacro:if>
-		<xacro:if value="${'$(arg variant)' == 'base_ar5_ccs_v2'}">
+		<xacro:if value="${'$(arg arms)' == 'ar5_ccs_v2'}">
 			<xacro:include filename="$(find ar5_ccs_description)/xacro/arm_ccs_v2.xacro"/>
 			<xacro:AR5_CCS_V2 name="left" direction="1" collider="$(arg collider)"/>
 			<xacro:AR5_CCS_V2 name="right" direction="-1" collider="$(arg collider)"/>
 		</xacro:if>
-		<xacro:if value="${'$(arg variant)' == 'base_ar5_srs'}">
+		<xacro:if value="${'$(arg arms)' == 'ar5_srs'}">
 			<xacro:include filename="$(find ar5_srs_description)/xacro/arm_srs.xacro"/>
 			<xacro:Arm name="left" direction="1" collider="$(arg collider)"/>
 			<xacro:Arm name="right" direction="-1" collider="$(arg collider)"/>
