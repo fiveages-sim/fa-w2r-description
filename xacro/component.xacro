@@ -39,8 +39,8 @@
 		</xacro:if>
 		<xacro:if value="${'$(arg arms)' == 'ar5_ccs_v2'}">
 			<xacro:include filename="$(find ar5_ccs_description)/xacro/arm_ccs_v2.xacro"/>
-			<xacro:AR5_CCS_V2 name="left" direction="1" collider="$(arg collider)"/>
-			<xacro:AR5_CCS_V2 name="right" direction="-1" collider="$(arg collider)"/>
+			<xacro:AR5_CCS_V2 name="left" direction="1" collider="$(arg collider)" skin="fiveages"/>
+			<xacro:AR5_CCS_V2 name="right" direction="-1" collider="$(arg collider)" skin="fiveages"/>
 		</xacro:if>
 		<xacro:if value="${'$(arg arms)' == 'ar5_srs'}">
 			<xacro:include filename="$(find ar5_srs_description)/xacro/arm_srs.xacro"/>

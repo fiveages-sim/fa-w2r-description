@@ -16,7 +16,9 @@ Platform slots (same idea as W2 `chassis:=`):
 | 槽 | Launch | 取值 | 默认 |
 |----|--------|------|------|
 | 底盘 | `chassis:=` | `linkhou_s2` / `linkhou_s2_v2` / `linkhou_s2_sinopec` | `linkhou_s2` |
-| 双臂 | `arms:=` | `ar5_ccs` / `ar5_ccs_v2` / `ar5_srs` | `ar5_ccs_v2` |
+| 双臂 | `arms:=` | `ar5_ccs` / `ar5_ccs_v2` / `ar5_srs` | `ar5_ccs_v2`（FiveAges 配色） |
+
+无参 launch 即默认 V2 臂 + FiveAges 配色。`arms:=ar5_ccs` / `ar5_srs` 仍可选，外观为原色。
 
 ```bash
 ros2 launch robot_common_launch humanoid.launch.py robot:=fiveages_w2r chassis:=linkhou_s2 arms:=ar5_ccs_v2
