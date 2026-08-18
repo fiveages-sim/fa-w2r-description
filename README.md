@@ -257,6 +257,18 @@ control:
 
 Launch arguments override the profile. Symmetric arguments are `tcp_offset_xyz` / `tcp_offset_rpy`; per-side arguments are `left_tcp_offset_xyz`, `left_tcp_offset_rpy`, `right_tcp_offset_xyz`, and `right_tcp_offset_rpy`. Precedence is CLI > profile > xacro default.
 
+外部 LinkerHand O6/L6/O7 可使用 `left_ee_drive_type:=usb_can` /
+`right_ee_drive_type:=usb_can`。CAN 接口及触觉读取在 machine profile 中配置：
+
+```yaml
+hardware:
+  body_can_interface: can0
+  left_ee_can_interface: can0
+  right_ee_can_interface: can1
+  left_read_tactile: "false"
+  right_read_tactile: "false"
+```
+
 ## 5. Navigation (Isaac Sim / Point-Cloud Lidar)
 
 The base obstacle perception uses front and rear lidar point clouds: `/fl_lidar/point_cloud` and `/rr_lidar/point_cloud`. See `config/nav2/nav2_params_isaac_gt.yaml` for the active configuration.
