@@ -2,7 +2,7 @@
 
 This package contains the description files for FiveAges W2R humanoid.
 
-FiveAges W2R uses the shared W2 chassis (Linkhou S2 V2) and body from `fiveages_w2_common_description`, with dual AR5_CCS arms in this package.
+FiveAges W2R uses the shared W2 chassis and body from `fiveages_w2_common_description`, with a selectable dual-arm kit (`arms`).
 
 ## 1. Build
 
@@ -11,15 +11,30 @@ cd ~/ros2_ws
 colcon build --packages-up-to fiveages_w2r_description --symlink-install
 ```
 
-The unified robot variant defaults to `base_ar5_ccs`. Select the second
-generation with:
+Platform slots (same idea as W2 `chassis:=`):
+
+| 槽 | Launch | 取值 | 默认 |
+|----|--------|------|------|
+| 底盘 | `chassis:=` | `linkhou_s2` / `linkhou_s2_v2` / `linkhou_s2_sinopec` | `linkhou_s2` |
+| 双臂 | `arms:=` | `ar5_ccs` / `ar5_ccs_v2` / `ar5_srs` | `ar5_ccs_v2`（FiveAges 配色） |
+
+无参 launch 即默认 V2 臂 + FiveAges 配色。`arms:=ar5_ccs` / `ar5_srs` 仍可选，外观为原色。
 
 ```bash
-ros2 launch robot_common_launch humanoid.launch.py robot:=fiveages_w2r variant:=base_ar5_ccs_v2
+ros2 launch robot_common_launch humanoid.launch.py robot:=fiveages_w2r chassis:=linkhou_s2 arms:=ar5_ccs_v2
+ros2 launch ocs2_arm_controller split_body.launch.py robot:=fiveages_w2r arms:=ar5_ccs
+ros2 launch ocs2_arm_controller split_body.launch.py robot:=fiveages_w2r arms:=ar5_srs
 ```
 
-The same selection can be stored in `config/robot.local.yaml` as
-`platform.variant: base_ar5_ccs`, `base_ar5_ccs_v2`, or `base_ar5_srs`.
+The same selection can be stored in `config/robot.local.yaml`:
+
+```yaml
+platform:
+  chassis: linkhou_s2_v2
+  arms: ar5_ccs_v2
+```
+
+W2R 没有独立的 `variant:=` 槽：选臂只用 `arms:=`，OEM 外观由底盘键带出（`chassis:=linkhou_s2_sinopec` → `sinopec`）。独立 AR5 包内选 CCS 代际仍用 `variant:=`，键值与 `arms` 相同，见 [ar5_ccs README](../../../../manipulator/Rokae/ar5_ccs_description/README.md)。
 
 ## 2. Visualize the robot
 
@@ -59,10 +74,11 @@ The same selection can be stored in `config/robot.local.yaml` as
 
 ### 2.2 Component
 
-* Dual arms (default)
+* Dual arms (default `arms:=ar5_ccs_v2`)
   ```bash
   source ~/ros2_ws/install/setup.bash
   ros2 launch robot_common_launch component.launch.py robot:=fiveages_w2r
+  ros2 launch robot_common_launch component.launch.py robot:=fiveages_w2r arms:=ar5_srs
   ```
 
 Chassis (Linkhou S2 V2), body, and head component visualization use `fiveages_w2_common_description` (`type:=linkhou_s2_v2` is default). See [fiveages_w2_common_description/README.md](../fiveages_w2_common_description/README.md).
@@ -221,6 +237,9 @@ Chassis (Linkhou S2 V2), body, and head component visualization use `fiveages_w2
 Pass any machine profile with `robot_profile:=/path/to/robot.local.yaml`. Virtual TCP offsets use the common profile schema:
 
 ```yaml
+platform:
+  chassis: linkhou_s2_v2
+  arms: ar5_ccs_v2
 defaults:
   tcp_offset:
     xyz: "0 0 0.10"             # metres; symmetric
@@ -240,6 +259,18 @@ control:
 
 Launch arguments override the profile. Symmetric arguments are `tcp_offset_xyz` / `tcp_offset_rpy`; per-side arguments are `left_tcp_offset_xyz`, `left_tcp_offset_rpy`, `right_tcp_offset_xyz`, and `right_tcp_offset_rpy`. Precedence is CLI > profile > xacro default.
 
+外部 LinkerHand O6/L6/O7 可使用 `left_ee_drive_type:=usb_can` /
+`right_ee_drive_type:=usb_can`。CAN 接口及触觉读取在 machine profile 中配置：
+
+```yaml
+hardware:
+  body_can_interface: can0
+  left_ee_can_interface: can0
+  right_ee_can_interface: can1
+  left_read_tactile: "false"
+  right_read_tactile: "false"
+```
+
 ## 5. Navigation (Isaac Sim / Point-Cloud Lidar)
 
 The base obstacle perception uses front and rear lidar point clouds: `/fl_lidar/point_cloud` and `/rr_lidar/point_cloud`. See `config/nav2/nav2_params_isaac_gt.yaml` for the active configuration.
@@ -256,7 +287,7 @@ ros2 launch robot_common_launch navigation_isaac_gt.launch.py robot:=fiveages_w2
 
 ### 5.1 German POC Map
 
-This package ships with a local map directory: `config/maps/german_poc/` containing `map.yaml` and the raster image.
+This package ships with a local map directory: `config/maps/german_poc` containing `map.yaml` and the raster image.
 
 When `robot:=fiveages_w2r` is provided, the launch flow first resolves maps under `fiveages_w2r_description/config/maps/`, then falls back to `robot_common_launch/config/maps/` if not found.
 
@@ -266,4 +297,3 @@ ros2 launch robot_common_launch navigation_isaac_gt.launch.py robot:=fiveages_w2
 ```
 
 You can also pass `map.yaml` explicitly or use an absolute path. Sub-paths may omit the suffix, for example `map:=german_poc/map` is equivalent to `german_poc/map.yaml`.
-# fa-w2r-description
