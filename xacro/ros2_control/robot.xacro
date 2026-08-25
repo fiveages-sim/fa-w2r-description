@@ -24,7 +24,7 @@
 	<xacro:arg name="rokae_command_filter_max_velocity" default="6.0"/>
 	<xacro:arg name="rokae_command_filter_max_acceleration" default="30.0"/>
 	<xacro:arg name="rokae_command_filter_max_jerk" default="300.0"/>
-	<xacro:arg name="body_can_interface" default="board_can0"/>
+	<xacro:arg name="body_can_interface" default="can0"/>
 	<xacro:arg name="usb_left_port" default="/dev/ttyUSB0"/>
 	<xacro:arg name="usb_right_port" default="/dev/ttyUSB2"/>
 	<xacro:arg name="left_ee_can_interface" default="can0"/>
