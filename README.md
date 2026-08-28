@@ -34,7 +34,7 @@ platform:
   arms: ar5_ccs_v2
 ```
 
-W2R 没有独立的 `variant:=` 槽：选臂只用 `arms:=`，OEM 外观由底盘键带出（`chassis:=linkhou_s2_sinopec` → `sinopec`）。独立 AR5 包内选 CCS 代际仍用 `variant:=`，键值与 `arms` 相同，见 [ar5_ccs README](../../../../manipulator/Rokae/ar5_ccs_description/README.md)。
+W2R 没有独立的 `variant:=` 槽：选臂只用 `arms:=`，OEM 外观由底盘键带出（`chassis:=linkhou_s2_sinopec` → `sinopec`）。独立 AR5 CCS 包也使用同一个 `arms:=` 槽选择代际，见 [ar5_ccs README](../../../../manipulator/Rokae/ar5_ccs_description/README.md)。
 
 ## 2. Visualize the robot
 
