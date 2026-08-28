@@ -21,6 +21,8 @@
   <exec_depend>jodell_description</exec_depend>
   <exec_depend>changingtek_description</exec_depend>
   <exec_depend>linkerhand_description</exec_depend>
+  <exec_depend>rokae_ros2_control</exec_depend>
+  <exec_depend>inex_ros2_control</exec_depend>
 
   <exec_depend>ocs2_arm_controller</exec_depend>
   <exec_depend>ocs2_wbc_controller</exec_depend>
