@@ -34,7 +34,7 @@ platform:
   arms: ar5_ccs_v2
 ```
 
-W2R 没有独立的 `variant:=` 槽：选臂只用 `arms:=`，OEM 外观由底盘键带出（`chassis:=linkhou_s2_sinopec` → `sinopec`）。独立 AR5 包内选 CCS 代际仍用 `variant:=`，键值与 `arms` 相同，见 [ar5_ccs README](../../../../manipulator/Rokae/ar5_ccs_description/README.md)。
+W2R 没有独立的 `variant:=` 槽：选臂只用 `arms:=`，OEM 外观由底盘键带出（`chassis:=linkhou_s2_sinopec` → `sinopec`）。独立 AR5 CCS 包也使用同一个 `arms:=` 槽选择代际，见 [ar5_ccs README](../../../../manipulator/Rokae/ar5_ccs_description/README.md)。
 
 ## 2. Visualize the robot
 
@@ -259,14 +259,19 @@ control:
 
 Launch arguments override the profile. Symmetric arguments are `tcp_offset_xyz` / `tcp_offset_rpy`; per-side arguments are `left_tcp_offset_xyz`, `left_tcp_offset_rpy`, `right_tcp_offset_xyz`, and `right_tcp_offset_rpy`. Precedence is CLI > profile > xacro default.
 
-外部 LinkerHand O6/L6/O7 可使用 `left_ee_drive_type:=usb_can` /
-`right_ee_drive_type:=usb_can`。CAN 接口及触觉读取在 machine profile 中配置：
+外部末端可使用 `left_ee_drive_type:=usb|usb_can` /
+`right_ee_drive_type:=usb|usb_can`（`usb_rs485` 作为旧值继续兼容）。USB 串口、波特率、CAN 接口及可选读写频率在 machine profile 中配置：
 
 ```yaml
 hardware:
   body_can_interface: can0
+  usb_left_port: /dev/ttyUSB0
+  usb_right_port: /dev/ttyUSB1
+  usb_baudrate: 115200
   left_ee_can_interface: can0
   right_ee_can_interface: can1
+  left_ee_rw_rate: 20
+  right_ee_rw_rate: 50
   left_read_tactile: "false"
   right_read_tactile: "false"
 ```
