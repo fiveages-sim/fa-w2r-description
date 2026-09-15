@@ -1,19 +1,20 @@
 /**:
   ros__parameters:
-    # 线性控制缩放因子（用于手柄/键盘控制）
-    linear_scale: 0.01
-    
-    # 角度控制缩放因子（用于手柄/键盘控制）
-    angular_scale: 0.005
-    
-    # VR更新频率（Hz）
-    vr_update_rate: 500.0
+    # 线性控制缩放因子：映射到 */twist 的线速度上限 (m/s，满杆)
+    linear_scale: 0.1
+
+    # 角度控制缩放因子：映射到 */twist 的角速度上限 (rad/s，满杆)
+    angular_scale: 0.25
 
     marker_fixed_frame: base_footprint
     # 是否启用VR输入处理
     enable_vr: true
+    # 全身控制下 VR 目标相对底盘保持；发布前转换到 WBC 控制 frame
+    vr_follow_frame: base_footprint
     enable_head_control: false
-    
+    # 仅 full_body.launch.py 在确认使用 Ocs2WbcController 时覆盖为 true
+    enable_wbc_head_tracking_marker: false
+
     # 头部关节映射配置（可选）
     # 如果配置了，将使用此映射而不是自动检测
     # 格式：head_joint_to_rpy_mapping.<joint_name> = <rpy_name>
@@ -22,8 +23,8 @@
       head_joint1: "head_yaw"    # head_joint1 对应 RViz marker 的 yaw 角度
       head_joint2: "head_pitch"  # head_joint2 对应 RViz marker 的 pitch 角度
       # head_joint3: "head_roll"  # 如果不需要roll，可以留空或省略
-    
-    
+
+
     # 旋转轴方向配置（可选）
     # 如果旋转轴方向是反的，设置为-1.0，否则为1.0（默认）
     # 格式：head_rpy_axis_direction.<rpy_name> = 1.0 或 -1.0（必须是浮点数）
@@ -31,8 +32,11 @@
       head_yaw: 1.0      # yaw轴方向：1.0表示正方向，-1.0表示反向
       head_pitch: 1.0   # pitch轴方向：1.0表示正方向，-1.0表示反向
       head_roll: 1.0     # roll轴方向：1.0表示正方向，-1.0表示反向
-    
-    # 头部link名称配置（可选）
-    # 用于从TF获取头部实际位置，默认为"head_link2"
-    head_link_name: "head_link2"  # 根据实际机器人模型修改
 
+    # 头部 TF link：旧关节 Marker 和 WBC 6D Marker 共用
+    # WBC 路径只在切入 HEAD_TRACKING 时用它初始化目标位姿
+    head_link_name: "head_link2"
+
+    # VR 头显参考 link（VR 校准时关联头显与机器人头部）
+    # 由 VRInputHandler 使用；与 head_link_name 独立，即使不开头部控制也会生效
+    reference_link: "head_link2"
