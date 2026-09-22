@@ -89,7 +89,7 @@
     </xacro:if>
 
     <!-- These massless fixed links are present even for a zero offset so OCS2
-         can select them by a stable frame name from task_tcp.info. -->
+         can select them by a stable frame name from fixed_base_tcp.info or mobile_base_tcp.info. -->
     <link name="left_tcp_offset"/>
     <joint name="left_tcp_offset_joint" type="fixed">
         <parent link="left_tcp"/>

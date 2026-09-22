@@ -101,7 +101,7 @@ ocs2_wbc_controller:
     mpc_frequency: 50
     info_file_name: fixed_base
     # 关节顺序须与 fixed_base.info 的 arm 状态向量一致：
-    # [body_joint1~4 | head_joint1~2 | left_joint1~7 | right_joint1~7]
+    # [body_joint1~4 | left_joint1~7 | right_joint1~7 | head_joint1~2]
     joints:
       - body_joint1
       - body_joint2
