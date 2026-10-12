@@ -2,7 +2,7 @@
 <robot name="fiveages_w2r" xmlns:xacro="http://www.ros.org/wiki/xacro">
 
 	<xacro:arg name="ros2_control_hardware_type" default="mock_components"/>
-	<xacro:arg name="arm_hardware_driver" default="inex"/>
+	<xacro:arg name="arm_hardware_driver" default="rokae"/>
 	<xacro:arg name="arm_ctrl_mode" default="position"/>
 	<xacro:arg name="inex_state_timeout_ms" default="50"/>
 	<xacro:arg name="inex_command_hold_timeout_ms" default="20"/>
