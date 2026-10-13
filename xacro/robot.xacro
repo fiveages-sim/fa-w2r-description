@@ -6,6 +6,8 @@
     <xacro:arg name="chassis" default="linkhou_s2"/>
     <xacro:arg name="chassis_joints_movable" default="false"/>
     <xacro:arg name="arms" default="ar5_ccs_v2"/>
+    <xacro:arg name="variant" default=""/>
+    <xacro:arg name="skin" default="auto"/>
 
     <!-- End-effector selection:
          - type is the symmetric default.
@@ -35,13 +37,15 @@
     <xacro:property name="selected_gripper_type" value="${left_gripper_type if left_gripper_type == right_gripper_type else ''}"/>
     <xacro:property name="selected_gripper_pad" value="${left_gripper_pad if left_gripper_pad == right_gripper_pad else 'default'}"/>
 
-    <!-- Chassis, body and head match fiveages_w2_description.
-         OEM skin is implied by chassis:=linkhou_s2_sinopec; there is no launch variant arg. -->
+    <!-- Platform appearance; retain the legacy Sinopec chassis alias. -->
     <xacro:property name="chassis_arg" value="$(arg chassis)"/>
-    <xacro:property name="platform_variant" value=""/>
+    <xacro:property name="platform_variant" value="$(arg variant)"/>
     <xacro:if value="${chassis_arg == 'linkhou_s2_sinopec'}">
         <xacro:property name="platform_variant" value="sinopec"/>
     </xacro:if>
+
+    <xacro:property name="skin_arg" value="$(arg skin)"/>
+    <xacro:property name="arm_skin" value="${('default' if platform_variant == 'white' else 'fiveages') if skin_arg in ('', 'auto') else skin_arg}"/>
 
     <xacro:if value="${chassis_arg == 'linkhou_s2' or chassis_arg == 'linkhou_s2_sinopec'}">
         <xacro:include filename="$(find fiveages_w2_common_description)/xacro/components/linkhou_s2.xacro"/>
@@ -79,8 +83,8 @@
     </xacro:if>
     <xacro:if value="${'$(arg arms)' == 'ar5_ccs_v2'}">
         <xacro:include filename="$(find ar5_ccs_description)/xacro/arm_ccs_v2.xacro"/>
-        <xacro:AR5_CCS_V2 name="left" direction="1" collider="$(arg collider)" skin="fiveages"/>
-        <xacro:AR5_CCS_V2 name="right" direction="-1" collider="$(arg collider)" skin="fiveages"/>
+        <xacro:AR5_CCS_V2 name="left" direction="1" collider="$(arg collider)" skin="${arm_skin}"/>
+        <xacro:AR5_CCS_V2 name="right" direction="-1" collider="$(arg collider)" skin="${arm_skin}"/>
     </xacro:if>
     <xacro:if value="${'$(arg arms)' == 'ar5_srs'}">
         <xacro:include filename="$(find ar5_srs_description)/xacro/arm_srs.xacro"/>
