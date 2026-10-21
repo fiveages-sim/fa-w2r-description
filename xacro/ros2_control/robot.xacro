@@ -24,6 +24,7 @@
 	<xacro:arg name="rokae_command_filter_max_acceleration" default="30.0"/>
 	<xacro:arg name="rokae_command_filter_max_jerk" default="300.0"/>
 	<xacro:arg name="body_can_interface" default="can0"/>
+	<xacro:arg name="gravity_ff_table" default="$(find fiveages_w2r_description)/config/ros2_control/waist_gravity_ff_table.txt"/>
 	<xacro:arg name="usb_left_port" default="/dev/ttyUSB0"/>
 	<xacro:arg name="usb_right_port" default="/dev/ttyUSB2"/>
 	<xacro:arg name="usb_baudrate" default="115200"/>
@@ -110,6 +111,7 @@
 				<param name="control_period_ms">2</param>
 				<param name="max_position_step_nct">25</param>
 				<param name="max_position_accel_nct">5</param>
+				<param name="gravity_ff_table">$(arg gravity_ff_table)</param>
 			</hardware>
 			<xacro:body_interfaces/>
 		</ros2_control>

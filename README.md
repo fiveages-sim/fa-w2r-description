@@ -265,6 +265,7 @@ Launch arguments override the profile. Symmetric arguments are `tcp_offset_xyz` 
 ```yaml
 hardware:
   body_can_interface: can0
+  gravity_ff_table: /path/to/w2r-gravity-table.txt  # optional; overrides the packaged W2R table
   usb_left_port: /dev/ttyUSB0
   usb_right_port: /dev/ttyUSB1
   usb_baudrate: 115200
@@ -275,6 +276,8 @@ hardware:
   left_read_tactile: "false"
   right_read_tactile: "false"
 ```
+
+The default table is installed with this package and can be overridden via `hardware.gravity_ff_table` in the robot profile. Generate it with `python3 scripts/identify_juxie_friction_gravity.py table --robot w2r`. The table applies only when the Juxie driver uses current mode.
 
 ## 5. Navigation (Isaac Sim / Point-Cloud Lidar)
 
