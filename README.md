@@ -218,6 +218,8 @@ Chassis (Linkhou S2 V2), body, and head component visualization use `fiveages_w2
   ros2 topic pub /ocs2_arm_controller/target_joint_position std_msgs/msg/Float64MultiArray "{data: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]}"
   ```
 
+DH-3-7 使用 `type:=dh_3_7`，或分别设置 `left_type` / `right_type`。真机末端仅支持 `usb` / `usb_rs485`，串口和从站号配置见 [DH-3-7 配置说明](../../../robot-descriptions-common/gripper/dh_description/README.md#5-robot-integration)。
+
 ## 4. Real Robot Deploy
 
 * Only Body
