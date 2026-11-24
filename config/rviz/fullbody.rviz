@@ -11,7 +11,7 @@ Panels:
         - /TargetErrorDisplay1
         - /TeleopModeDisplay1
       Splitter Ratio: 0.5
-    Tree Height: 216
+    Tree Height: 183
   - Class: rviz_common/Selection
     Name: Selection
   - Class: rviz_common/Tool Properties
@@ -35,11 +35,13 @@ Panels:
   - Class: arms_rviz_control_plugin/GripperControlPanel
     Name: GripperControlPanel
     left_gripper_open: false
-    right_gripper_open: false
+    right_gripper_open: true
   - Class: arms_rviz_control_plugin/OCS2FSMPanel
     Name: OCS2FSMPanel
   - Class: arms_rviz_control_plugin/JointControlPanel
+    DisplayUnit: m_rad
     Name: JointControlPanel
+    RelativeKeepInput: 0
 Visualization Manager:
   Class: ""
   Displays:
@@ -96,7 +98,12 @@ Visualization Manager:
           Show Axes: false
           Show Trail: false
           Value: true
-        body_camera:
+        body_camera1:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        body_camera2:
           Alpha: 1
           Show Axes: false
           Show Trail: false
@@ -127,6 +134,16 @@ Visualization Manager:
           Show Trail: false
           Value: true
         chassis_camera:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        chassis_left_battery:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        chassis_right_battery:
           Alpha: 1
           Show Axes: false
           Show Trail: false
@@ -171,11 +188,23 @@ Visualization Manager:
           Show Axes: false
           Show Trail: false
           Value: true
+        head_mount:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
         left_base_link:
           Alpha: 1
           Show Axes: false
           Show Trail: false
           Value: true
+        left_eef:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        left_hand_eef:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
         left_hand_flange:
           Alpha: 1
           Show Axes: false
@@ -191,12 +220,22 @@ Visualization Manager:
           Show Axes: false
           Show Trail: false
           Value: true
+        left_hand_index_middle:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
         left_hand_index_proximal:
           Alpha: 1
           Show Axes: false
           Show Trail: false
           Value: true
         left_hand_middle_distal:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        left_hand_middle_middle:
           Alpha: 1
           Show Axes: false
           Show Trail: false
@@ -211,12 +250,22 @@ Visualization Manager:
           Show Axes: false
           Show Trail: false
           Value: true
+        left_hand_pinky_middle:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
         left_hand_pinky_proximal:
           Alpha: 1
           Show Axes: false
           Show Trail: false
           Value: true
         left_hand_ring_distal:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        left_hand_ring_middle:
           Alpha: 1
           Show Axes: false
           Show Trail: false
@@ -237,6 +286,16 @@ Visualization Manager:
           Show Trail: false
           Value: true
         left_hand_thumb_metacarpals_base1:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        left_hand_thumb_metacarpals_base2:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        left_hand_thumb_proximal:
           Alpha: 1
           Show Axes: false
           Show Trail: false
@@ -280,11 +339,23 @@ Visualization Manager:
           Alpha: 1
           Show Axes: false
           Show Trail: false
+        left_tcp_offset:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
         right_base_link:
           Alpha: 1
           Show Axes: false
           Show Trail: false
           Value: true
+        right_eef:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        right_hand_eef:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
         right_hand_flange:
           Alpha: 1
           Show Axes: false
@@ -300,12 +371,22 @@ Visualization Manager:
           Show Axes: false
           Show Trail: false
           Value: true
+        right_hand_index_middle:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
         right_hand_index_proximal:
           Alpha: 1
           Show Axes: false
           Show Trail: false
           Value: true
         right_hand_middle_distal:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        right_hand_middle_middle:
           Alpha: 1
           Show Axes: false
           Show Trail: false
@@ -320,12 +401,22 @@ Visualization Manager:
           Show Axes: false
           Show Trail: false
           Value: true
+        right_hand_pinky_middle:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
         right_hand_pinky_proximal:
           Alpha: 1
           Show Axes: false
           Show Trail: false
           Value: true
         right_hand_ring_distal:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        right_hand_ring_middle:
           Alpha: 1
           Show Axes: false
           Show Trail: false
@@ -346,6 +437,16 @@ Visualization Manager:
           Show Trail: false
           Value: true
         right_hand_thumb_metacarpals_base1:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        right_hand_thumb_metacarpals_base2:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        right_hand_thumb_proximal:
           Alpha: 1
           Show Axes: false
           Show Trail: false
@@ -389,6 +490,10 @@ Visualization Manager:
           Alpha: 1
           Show Axes: false
           Show Trail: false
+        right_tcp_offset:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
         rl_steer:
           Alpha: 1
           Show Axes: false
@@ -410,6 +515,46 @@ Visualization Manager:
           Show Trail: false
           Value: true
         rr_wheel:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        ultrasonic_c1:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        ultrasonic_c2:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        ultrasonic_c3:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        ultrasonic_c4:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        ultrasonic_c5:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        ultrasonic_c6:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        ultrasonic_c7:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        ultrasonic_c8:
           Alpha: 1
           Show Axes: false
           Show Trail: false
@@ -466,7 +611,12 @@ Visualization Manager:
           Show Axes: false
           Show Trail: false
           Value: true
-        body_camera:
+        body_camera1:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        body_camera2:
           Alpha: 1
           Show Axes: false
           Show Trail: false
@@ -497,6 +647,16 @@ Visualization Manager:
           Show Trail: false
           Value: true
         chassis_camera:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        chassis_left_battery:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        chassis_right_battery:
           Alpha: 1
           Show Axes: false
           Show Trail: false
@@ -541,6 +701,10 @@ Visualization Manager:
           Show Axes: false
           Show Trail: false
           Value: true
+        head_mount:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
         left_base_link:
           Alpha: 1
           Show Axes: false
@@ -550,6 +714,105 @@ Visualization Manager:
           Alpha: 1
           Show Axes: false
           Show Trail: false
+        left_hand_eef:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        left_hand_flange:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        left_hand_hand_base:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        left_hand_index_distal:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        left_hand_index_middle:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        left_hand_index_proximal:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        left_hand_middle_distal:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        left_hand_middle_middle:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        left_hand_middle_proximal:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        left_hand_pinky_distal:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        left_hand_pinky_middle:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        left_hand_pinky_proximal:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        left_hand_ring_distal:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        left_hand_ring_middle:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        left_hand_ring_proximal:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        left_hand_thumb_distal:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        left_hand_thumb_metacarpals:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        left_hand_thumb_metacarpals_base1:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        left_hand_thumb_metacarpals_base2:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        left_hand_thumb_proximal:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
         left_link1:
           Alpha: 1
           Show Axes: false
@@ -589,6 +852,10 @@ Visualization Manager:
           Alpha: 1
           Show Axes: false
           Show Trail: false
+        left_tcp_offset:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
         right_base_link:
           Alpha: 1
           Show Axes: false
@@ -598,6 +865,105 @@ Visualization Manager:
           Alpha: 1
           Show Axes: false
           Show Trail: false
+        right_hand_eef:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        right_hand_flange:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        right_hand_hand_base:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        right_hand_index_distal:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        right_hand_index_middle:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        right_hand_index_proximal:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        right_hand_middle_distal:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        right_hand_middle_middle:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        right_hand_middle_proximal:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        right_hand_pinky_distal:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        right_hand_pinky_middle:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        right_hand_pinky_proximal:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        right_hand_ring_distal:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        right_hand_ring_middle:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        right_hand_ring_proximal:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        right_hand_thumb_distal:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        right_hand_thumb_metacarpals:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        right_hand_thumb_metacarpals_base1:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        right_hand_thumb_metacarpals_base2:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        right_hand_thumb_proximal:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
         right_link1:
           Alpha: 1
           Show Axes: false
@@ -637,6 +1003,10 @@ Visualization Manager:
           Alpha: 1
           Show Axes: false
           Show Trail: false
+        right_tcp_offset:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
         rl_steer:
           Alpha: 1
           Show Axes: false
@@ -658,6 +1028,46 @@ Visualization Manager:
           Show Trail: false
           Value: true
         rr_wheel:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        ultrasonic_c1:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        ultrasonic_c2:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        ultrasonic_c3:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        ultrasonic_c4:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        ultrasonic_c5:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        ultrasonic_c6:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        ultrasonic_c7:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        ultrasonic_c8:
           Alpha: 1
           Show Axes: false
           Show Trail: false
@@ -758,7 +1168,7 @@ Visualization Manager:
       ErrorPositionGreenMm: 5
       ErrorPositionRedMm: 20
       Name: TargetErrorDisplay
-      Scale: 0.7
+      Scale: 0.699999988079071
       Value: true
     - Class: arms_rviz_control_plugin/TeleopModeDisplay
       Enabled: true
@@ -811,39 +1221,39 @@ Visualization Manager:
   Views:
     Current:
       Class: rviz_default_plugins/Orbit
-      Distance: 2.5412847995758057
+      Distance: 2.834832191467285
       Enable Stereo Rendering:
         Stereo Eye Separation: 0.05999999865889549
         Stereo Focal Distance: 1
         Swap Stereo Eyes: false
         Value: false
       Focal Point:
-        X: 0.15975402295589447
-        Y: 0.20704856514930725
-        Z: 0.9258593916893005
+        X: 0.24214217066764832
+        Y: 0.05682632327079773
+        Z: 0.9050644040107727
       Focal Shape Fixed Size: true
       Focal Shape Size: 0.05000000074505806
       Invert Z Axis: false
       Name: Current View
       Near Clip Distance: 0.009999999776482582
-      Pitch: 0.29039645195007324
+      Pitch: 0.3303963243961334
       Target Frame: <Fixed Frame>
       Value: Orbit (rviz)
-      Yaw: 0.46536651253700256
+      Yaw: 0.625365674495697
     Saved: ~
 Window Geometry:
   Displays:
     collapsed: false
   GripperControlPanel:
     collapsed: false
-  Height: 749
+  Height: 1033
   Hide Left Dock: false
   Hide Right Dock: false
   JointControlPanel:
     collapsed: false
   OCS2FSMPanel:
     collapsed: false
-  QMainWindow State: 000000ff00000000fd0000000400000000000001680000022bfc020000000bfb0000001200530065006c0065006300740069006f006e00000001e10000009b0000005d00fffffffb0000001e0054006f006f006c002000500072006f007000650072007400690065007302000001ed000001df00000185000000a3fb000000120056006900650077007300200054006f006f02000001df000002110000018500000122fb000000200054006f006f006c002000500072006f0070006500720074006900650073003203000002880000011d000002210000017afb000000100044006900730070006c006100790073010000003f00000118000000cc00fffffffb00000018004f00430053003200460053004d00500061006e0065006c010000015d0000009a0000007700fffffffb0000002000730065006c0065006300740069006f006e00200062007500660066006500720200000138000000aa0000023a00000294fb00000014005700690064006500530074006500720065006f02000000e6000000d2000003ee0000030bfb0000000c004b0069006e0065006300740200000186000001060000030c00000261fb0000002600470072006900700070006500720043006f006e00740072006f006c00500061006e0065006c01000001fd0000006d0000006d00fffffffb00000018004f00430053003200460053004d00500061006e0065006c02000004c6000001d1000001560000009600000001000001000000022bfc0200000003fb0000001e0054006f006f006c002000500072006f00700065007200740069006500730100000041000000780000000000000000fc0000003f0000022b000000c80100001efa000000000100000002fb00000022004a006f0069006e00740043006f006e00740072006f006c00500061006e0065006c0100000000ffffffff000000af00fffffffb0000000a00560069006500770073010000045f0000010f0000010000fffffffb0000001200530065006c0065006300740069006f006e010000025a000000b200000000000000000000000200000490000000a9fc0100000001fb0000000a00560069006500770073030000004e00000080000002e100000197000000030000056e0000005efc0100000002fb0000000800540069006d006501000000000000056e0000026f00fffffffb0000000800540069006d00650100000000000004500000000000000000000002fa0000022b00000004000000040000000800000008fc0000000100000002000000010000000a0054006f006f006c00730100000000ffffffff0000000000000000
+  QMainWindow State: 000000ff00000000fd0000000400000000000001a800000369fc020000000bfb0000001200530065006c0065006300740069006f006e00000001e10000009b0000005d00fffffffb0000001e0054006f006f006c002000500072006f007000650072007400690065007302000001ed000001df00000185000000a3fb000000120056006900650077007300200054006f006f02000001df000002110000018500000122fb000000200054006f006f006c002000500072006f0070006500720074006900650073003203000002880000011d000002210000017afb000000100044006900730070006c006100790073010000003f000000f7000000cc00fffffffb00000018004f00430053003200460053004d00500061006e0065006c010000013c0000016f0000012e00fffffffb0000002000730065006c0065006300740069006f006e00200062007500660066006500720200000138000000aa0000023a00000294fb00000014005700690064006500530074006500720065006f02000000e6000000d2000003ee0000030bfb0000000c004b0069006e0065006300740200000186000001060000030c00000261fb0000002600470072006900700070006500720043006f006e00740072006f006c00500061006e0065006c01000002b1000000f7000000cc00fffffffb00000018004f00430053003200460053004d00500061006e0065006c02000004c6000001d10000015600000096000000010000012400000369fc0200000003fb0000001e0054006f006f006c002000500072006f00700065007200740069006500730100000041000000780000000000000000fc0000003f00000369000000c80100001efa000000000100000002fb00000022004a006f0069006e00740043006f006e00740072006f006c00500061006e0065006c0100000000ffffffff0000012400fffffffb0000000a00560069006500770073010000045f0000010f0000010000fffffffb0000001200530065006c0065006300740069006f006e010000025a000000b200000000000000000000000200000490000000a9fc0100000001fb0000000a00560069006500770073030000004e00000080000002e10000019700000003000007840000003cfc0100000002fb0000000800540069006d00650100000000000007840000026f00fffffffb0000000800540069006d00650100000000000004500000000000000000000004ac0000036900000004000000040000000800000008fc0000000100000002000000010000000a0054006f006f006c00730100000000ffffffff0000000000000000
   Selection:
     collapsed: false
   Time:
@@ -852,6 +1262,6 @@ Window Geometry:
     collapsed: false
   Views:
     collapsed: false
-  Width: 1390
-  X: 297
-  Y: 118
+  Width: 1924
+  X: 1359
+  Y: 199
