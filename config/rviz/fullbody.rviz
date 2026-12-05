@@ -35,7 +35,7 @@ Panels:
   - Class: arms_rviz_control_plugin/GripperControlPanel
     Name: GripperControlPanel
     left_gripper_open: false
-    right_gripper_open: true
+    right_gripper_open: false
   - Class: arms_rviz_control_plugin/OCS2FSMPanel
     Name: OCS2FSMPanel
   - Class: arms_rviz_control_plugin/JointControlPanel
