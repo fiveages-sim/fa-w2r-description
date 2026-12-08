@@ -77,11 +77,8 @@
 					command_filter_max_acceleration="$(arg rokae_command_filter_max_acceleration)" command_filter_max_jerk="$(arg rokae_command_filter_max_jerk)"
 					gripper_type="${left_arm_gripper_type}" gripper_pad="${left_gripper_pad}" hand_type="${left_arm_hand_type}"
 					payload_end_effector_type="${left_gripper_type if left_gripper_type != '' else left_hand_type}"
-					load_mass="$(arg left_load_mass)" load_cog="$(arg left_load_cog)" load_inertia="$(arg left_load_inertia)"/>
-				<xacro:if value="${arm_driver == 'rokae'}">
-					<param name="gravity_pose_topic">/arm_base_pose</param>
-					<param name="gravity_mount_rpy">-${pi/2} ${pi/2} 0</param>
-				</xacro:if>
+					load_mass="$(arg left_load_mass)" load_cog="$(arg left_load_cog)" load_inertia="$(arg left_load_inertia)"
+					gravity_pose_topic="/arm_base_pose" gravity_mount_rpy="-${pi/2} ${pi/2} 0"/>
 			</hardware>
 				<xacro:if value="${arm_driver == 'rokae' and left_drive_type == 'rokae_rs485'}">
 					<xacro:side_arm_ee_block side="left" mode="real" hand_type="${left_arm_hand_type}" gripper_type="${left_arm_gripper_type}"/>
@@ -99,11 +96,8 @@
 					command_filter_max_acceleration="$(arg rokae_command_filter_max_acceleration)" command_filter_max_jerk="$(arg rokae_command_filter_max_jerk)"
 					gripper_type="${right_arm_gripper_type}" gripper_pad="${right_gripper_pad}" hand_type="${right_arm_hand_type}"
 					payload_end_effector_type="${right_gripper_type if right_gripper_type != '' else right_hand_type}"
-					load_mass="$(arg right_load_mass)" load_cog="$(arg right_load_cog)" load_inertia="$(arg right_load_inertia)"/>
-				<xacro:if value="${arm_driver == 'rokae'}">
-					<param name="gravity_pose_topic">/arm_base_pose</param>
-					<param name="gravity_mount_rpy">${pi/2} ${pi/2} 0</param>
-				</xacro:if>
+					load_mass="$(arg right_load_mass)" load_cog="$(arg right_load_cog)" load_inertia="$(arg right_load_inertia)"
+					gravity_pose_topic="/arm_base_pose" gravity_mount_rpy="${pi/2} ${pi/2} 0"/>
 			</hardware>
 				<xacro:if value="${arm_driver == 'rokae' and right_drive_type == 'rokae_rs485'}">
 					<xacro:side_arm_ee_block side="right" mode="real" hand_type="${right_arm_hand_type}" gripper_type="${right_arm_gripper_type}"/>
