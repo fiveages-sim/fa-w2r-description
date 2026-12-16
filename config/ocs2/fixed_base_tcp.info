@@ -268,14 +268,14 @@ inputCost
 
 endEffector
 {
-    muPosition                      10.0
-    muOrientation                   5.0
+    muPosition                      50.0
+    muOrientation                   10.0
 }
 
 finalEndEffector
 {
-    muPosition                      20.0
-    muOrientation                   10.0
+    muPosition                      200.0
+    muOrientation                   40.0
 }
 
 ;=============================================================================
@@ -436,9 +436,10 @@ homeJointReference
     activate                        true
     activateDefault                 true
     mu                              1e-3
-    fadeDistanceOff                 0.02
+    fadeMode                        perArm  ; 双臂耦合时共用较大的系数
+    fadeDistanceOff                 0.03
     fadeDistanceOn                  0.15
-    fadeAngleOffDeg                 2.0
+    fadeAngleOffDeg                 3.0
     fadeAngleOnDeg                  15.0
     excludeJointIndices
     {
@@ -468,6 +469,8 @@ jointPositionLimits
     activate                        true
     mu                              1e-3
     delta                           1e-3
+    penaltyType                     smoothThresholdBarrier
+    activationDistance              0.20    ; rad，仅手臂关节在靠近上下限时激活
 }
 
 ;=============================================================================
