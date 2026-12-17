@@ -207,8 +207,8 @@ mpc
 
 rollout
 {
-    AbsTolODE                       1e-5
-    RelTolODE                       1e-3
+    AbsTolODE                       1e-6
+    RelTolODE                       1e-4
     timeStep                        1e-2
     integratorType                  ODE45
     maxNumStepsPerSecond            100000
@@ -241,6 +241,7 @@ headTrackingEE
 ; 此项惩罚输入相对参考输入的偏差；速度上下限另见 jointVelocityLimits。
 ;=============================================================================
 
+; 双臂 R 对角值已补偿原限速惩罚的零速曲率，缩放后增加 2 × 0.01 / vmax²。
 inputCost
 {
     R
@@ -264,20 +265,20 @@ inputCost
             (1,1)    5.0     ; body_joint2 速度惩罚
             (2,2)    2.0     ; body_joint3 速度惩罚
             (3,3)    2.0     ; body_joint4 速度惩罚
-            (4,4)    0.5     ; left_joint1 速度惩罚
-            (5,5)    0.5     ; left_joint2 速度惩罚
-            (6,6)    0.5     ; left_joint3 速度惩罚
-            (7,7)    0.5     ; left_joint4 速度惩罚
-            (8,8)    0.1     ; left_joint5 速度惩罚
-            (9,9)    0.1     ; left_joint6 速度惩罚
-            (10,10)  0.1     ; left_joint7 速度惩罚
-            (11,11)  0.5     ; right_joint1 速度惩罚
-            (12,12)  0.5     ; right_joint2 速度惩罚
-            (13,13)  0.5     ; right_joint3 速度惩罚
-            (14,14)  0.5     ; right_joint4 速度惩罚
-            (15,15)  0.1     ; right_joint5 速度惩罚
-            (16,16)  0.1     ; right_joint6 速度惩罚
-            (17,17)  0.1     ; right_joint7 速度惩罚
+            (4,4)    5.16755350     ; left_joint1 速度惩罚
+            (5,5)    5.16755350     ; left_joint2 速度惩罚
+            (6,6)    5.16755350     ; left_joint3 速度惩罚
+            (7,7)    5.16755350     ; left_joint4 速度惩罚
+            (8,8)    3.12805493     ; left_joint5 速度惩罚
+            (9,9)    3.12805493     ; left_joint6 速度惩罚
+            (10,10)  3.12805493     ; left_joint7 速度惩罚
+            (11,11)  5.16755350     ; right_joint1 速度惩罚
+            (12,12)  5.16755350     ; right_joint2 速度惩罚
+            (13,13)  5.16755350     ; right_joint3 速度惩罚
+            (14,14)  5.16755350     ; right_joint4 速度惩罚
+            (15,15)  3.12805493     ; right_joint5 速度惩罚
+            (16,16)  3.12805493     ; right_joint6 速度惩罚
+            (17,17)  3.12805493     ; right_joint7 速度惩罚
             (18,18)  0.1     ; head_joint1 速度惩罚
             (19,19)  0.1     ; head_joint2 速度惩罚
         }
@@ -507,6 +508,10 @@ jointPositionLimits
 
 jointVelocityLimits
 {
+    ; 双臂在各自软限速的 80% 以上开始惩罚，底盘、腰、头沿用 mu 和全程惩罚。
+    penaltyType                     smoothThresholdBarrier
+    activationRatio                 0.8
+    armMu                           0.01563305
     mu                              1e-2
     delta                           1e-3
 
